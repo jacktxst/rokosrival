@@ -14,7 +14,6 @@
 */
 
 import {renderQueueHTML} from './ResolveCardPlay.js'
-import {setupCheats} from "./CardEditor.js";
 import {showCardsInDiv} from "./Helpers.js";
 
 export class CardGameRenderer {
