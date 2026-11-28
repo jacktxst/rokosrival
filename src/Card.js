@@ -225,7 +225,7 @@ export class Card {
 						effectDiv.append("Heal ",amountDownButton,effect.amount,amountUpButton," life ",to,selectionStr)
 						break;
 					default:
-						effectDiv.append(capitalize(effect.kind),"s",amountDownButton,effect.amount,amountUpButton,selectionStr)
+						effectDiv.append(capitalize(effect.kind),"s ",amountDownButton,effect.amount,amountUpButton,selectionStr)
 						break;
 				}
 
