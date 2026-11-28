@@ -296,7 +296,7 @@ export class Card {
 			return triggerDetails;
 		}
 
-		const title = `${capitalize(this.type.kind)} (${ this.getHeaderNumber() })`
+		/* title bar */
 
 		let changeKindButton = document.createElement("button")
 		changeKindButton.className ="cheat-button"
@@ -304,12 +304,57 @@ export class Card {
 		changeKindButton.addEventListener("click", ((e) => {
 			const mapping = {"player":"construct","construct":"summon","summon":"spell","spell":"player",}
 			this.type.kind = mapping[this.type.kind]
-			titleBar.replaceChildren(changeKindButton,escapeHtml(`${capitalize(this.type.kind)} (${ this.getHeaderNumber() })`))
+			titleBar.replaceChildren(changeKindButton,capitalize(this.type.kind),valueDownButton,"(",this.getHeaderNumber(),")",valueUpButton)
+		}).bind(this))
+
+
+		let valueDownButton = document.createElement("button")
+		valueDownButton.className ="cheat-button"
+		valueDownButton.innerHTML="-"
+		valueDownButton.addEventListener("click", ((e) => {
+			if (this.isDeployed) {
+				switch (this.type.kind) {
+					case "spell":
+						this.mana--;
+						break;
+					case "construct":
+						this.shield--;
+						break;
+					default:
+						this.health--;
+						break;
+				}
+			} else {
+				this.type.initialValue--;
+			}
+			titleBar.replaceChildren(changeKindButton,capitalize(this.type.kind),valueDownButton,"(",this.getHeaderNumber(),")",valueUpButton)
+		}).bind(this))
+
+		let valueUpButton = document.createElement("button")
+		valueUpButton.className ="cheat-button"
+		valueUpButton.innerHTML="+"
+		valueUpButton.addEventListener("click", ((e) => {
+			if (this.isDeployed) {
+				switch (this.type.kind) {
+					case "spell":
+						this.mana++;
+						break;
+					case "construct":
+						this.shield++;
+						break;
+					default:
+						this.health++;
+						break;
+				}
+			} else {
+				this.type.initialValue++;
+			}
+			titleBar.replaceChildren(changeKindButton,capitalize(this.type.kind),valueDownButton,"(",this.getHeaderNumber(),")",valueUpButton)
 		}).bind(this))
 
 		let titleBar = document.createElement("h3")
 		titleBar.classList.add("rr-card-title")
-		titleBar.append(changeKindButton,escapeHtml(title))
+		titleBar.append(changeKindButton,capitalize(this.type.kind),valueDownButton,"(",this.getHeaderNumber(),")",valueUpButton)
 
 		const costs = this.costs.map(formatCost)
 
