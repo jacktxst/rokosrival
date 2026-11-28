@@ -336,7 +336,7 @@ export class ReturnControlEvent extends GamePlayEvent {
 
 export function renderQueueHTML() {
 	let html = ""
-
+	return html; // disabled
 	for (let e of eventQueue){
 		html += `
 		<div>${e.kind}</div>
