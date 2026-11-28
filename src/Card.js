@@ -245,6 +245,23 @@ export class Card {
 				this.triggers = this.triggers.filter(item => item !== trigger)
 				triggersDiv.removeChild(triggerDetails)
 			}).bind(this))
+
+			let editTargetsButton = document.createElement("button");
+			editTargetsButton.classList.add("cheat-button")
+			editTargetsButton.innerHTML="@"
+			editTargetsButton.addEventListener("click", ((e) => {
+				let backButton = document.createElement("button")
+				backButton.classList.add("cheat-button")
+				backButton.innerHTML="<"
+				backButton.addEventListener("click", ((e) => {
+					triggerText.innerHTML = escapeHtml(formatTrigger(trigger))
+					triggerSummary.replaceChildren(deleteButton,editTargetsButton,changeButton,triggerText)
+				}).bind(this))
+				let targetsEditor = document.createElement("span")
+				createTargetEditor(targetsEditor,trigger.targets)
+				triggerSummary.replaceChildren(backButton,targetsEditor)
+			}).bind(this))
+
 			let changeButton = document.createElement("button")
 			changeButton.className ="cheat-button"
 			changeButton.innerHTML=">"
@@ -267,7 +284,9 @@ export class Card {
 			let triggerText = document.createElement("strong")
 			triggerText.innerHTML = escapeHtml(formatTrigger(trigger))
 
-			triggerSummary.append(deleteButton,changeButton,triggerText)
+
+
+			triggerSummary.append(deleteButton,editTargetsButton,changeButton,triggerText)
 
 
 
