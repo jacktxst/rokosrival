@@ -125,7 +125,7 @@ body, html {
 	height: 15px;
 	padding: 0;
 	font-size: 8pt;
-	/*display: none;*/
+	display: none;
 }
 
 .opponent-card:hover {
