@@ -22,10 +22,27 @@ export class Game {
 	constructor() {
 
 		this.init()
+		this.showCheats = false;
+		window.addEventListener("keydown",((e)=>{
+			if (e.key === "e") {
+				this.showCheats = !this.showCheats;
+
+				const sheet = document.styleSheets[0];
+
+				for (const rule of sheet.cssRules) {
+					if (rule.selectorText === ".cheat-button") {
+						rule.style.display = this.showCheats?"inline-block":"none";
+					}
+				}
+
+			}
+		}).bind(this))
 
 	}
 
 	init() {
+
+
 		this.matchNumber = 0
 		this.cardLibrary  = new CardLibrary()
 		this.playerDeck = new CardDeck( this.cardLibrary.getRandomDeck(50) )

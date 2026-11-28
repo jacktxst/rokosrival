@@ -46,39 +46,7 @@ export function formatTrigger(trigger) {
 
 
 
-export function formatEffect(effect) {
-  if(effect.kind === Defs.EFFECT.DEPLOY_SUBCARD) {
-    return `Deploy a ${capitalize(effect.card.type.kind)} subcard`;
-  }
-  const selectionStr = formatSelection(effect.selection);
 
-  let to = effect.selection.kind === Defs.SELECTION.SPLIT ? "" : " to ";
-  switch (effect.kind) {
-    case Defs.EFFECT.ATTACK:
-      return `Deal ${effect.amount} damage ${to}${selectionStr}`;
-
-    case Defs.EFFECT.DRAW:
-      if(effect.selection.kind !== Defs.SELECTION.SELF) {
-        // if amount is 1, use "a card", otherwise use "n cards"
-        return `${selectionStr} draws ${effect.amount === 1 ? "a" : effect.amount} ${effect.amount === 1 ? "card" : "cards"}`;
-      }
-      // if selection is self, "You draw ..." instead of "<selection> draws ..."
-      return `You draw ${effect.amount === 1 ? "a" : effect.amount} ${effect.amount === 1 ? "card" : "cards"}`;
-
-    case Defs.EFFECT.DISCARD:
-      if(effect.selection.kind !== Defs.SELECTION.SELF) {
-        return `${selectionStr} discards ${effect.amount === 1 ? "a" : effect.amount} ${effect.amount === 1 ? "card" : "cards"}`;
-      }
-      return `You discard ${effect.amount === 1 ? "a" : effect.amount} ${effect.amount === 1 ? "card" : "cards"}`;
-    case Defs.EFFECT.DEFEND:
-      return `Apply ${effect.amount} shield ${to}${selectionStr}`;
-    case Defs.EFFECT.HEAL:
-      return `Heal ${effect.amount} life ${to}${selectionStr}`;
-    default:
-      return `${capitalize(effect.kind)}s ${effect.amount} ${selectionStr}`;
-  }
-  // TODO add formatting for other effect kinds that may not require an amount, like DESTROY -Loid
-}
 
 
 
@@ -101,20 +69,3 @@ export function formatSelection(selection) {
   }
 }
 
-
-
-export function formatCard(card) {
-  const pad = " ";
-  const typeLabel = `${capitalize(card.type.kind)} ${card.type.initialValue}`;
-  // if a card contains the "free" cost, we omit the "Cost: " line entirely.
-  const costLabel = card.costs.map(formatCost).filter(label => label !== "Free!").join(", ");
-  const lines = [`${pad}${typeLabel}${costLabel ? " | Cost: " + costLabel : ""}${card.arcane ? " | Arcane" : ""}`];
-
-  for (const trigger of card.triggers) {
-    lines.push(`${pad}${formatTrigger(trigger)}:`);
-    for (const effect of trigger.effects) {
-      lines.push(`${pad}  ${formatEffect(effect)}`);
-    }
-  }
-  return lines.join("\n");
-}
