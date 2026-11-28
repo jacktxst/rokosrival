@@ -1,7 +1,7 @@
 import {CardPlayerBase} from './CardPlayerBase.js'
 import { pick } from './Helpers.js'
 import {clearEvents} from "./ResolveCardPlay.js";
-import {winGame} from "./MenuGameOver.js";
+import {winGame} from "./views/GameOver.js";
 
 export class CardPlayerBot extends CardPlayerBase {
 

@@ -1,13 +1,6 @@
-import { game, Game } from './Game.js'
-import { CardGameRenderer } from './CardGameRenderer.js'
-import {CardPlayerBot} from './CardPlayerBot.js'
-import {CardPlayerHuman} from './CardPlayerHuman.js'
-import {CardDeck} from './CardDeck.js'
-import {CardGame} from './CardGame.js'
-
-
-import {goToMainMenu} from './MenuMain.js'
-import {showCardsInDiv} from "./Helpers.js";
+import { game } from '../Game.js'
+import MainMenu from './MainMenu.js'
+import {showCardsInDiv} from "../Helpers.js";
 
 /*
 
@@ -23,11 +16,13 @@ import {showCardsInDiv} from "./Helpers.js";
 	not during or right after a match.
 
 */
-export function goToLobby() {
+export default{
 
-	document.body.replaceChildren()
+	makeActive() {
 
-	document.body.innerHTML = `
+		document.body.replaceChildren()
+
+		document.body.innerHTML = `
 
 		<div id="lobby">
 
@@ -51,19 +46,21 @@ export function goToLobby() {
 
 	`
 
-	showCardsInDiv(game.playerDeck.cards, document.getElementById("lobby-deck-display"),"card")
+		showCardsInDiv(game.playerDeck.cards, document.getElementById("lobby-deck-display"),"card")
 
-	document.getElementById("exit-button").addEventListener("click",(e)=>{
+		document.getElementById("exit-button").addEventListener("click",(e)=>{
 
-		goToMainMenu()
+			MainMenu.makeActive()
 
-	})
+		})
 
-	document.getElementById("ready-button").addEventListener("click",(e)=>{
+		document.getElementById("ready-button").addEventListener("click",(e)=>{
 
-		game.beginRound()
+			game.beginRound()
 
-	})
+		})
+
+	}
 
 }
 

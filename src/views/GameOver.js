@@ -1,5 +1,5 @@
-import {goToLobby} from "./MenuLobby.js";
-import {goToMainMenu} from "./MenuMain.js";
+import Lobby from "./Lobby.js";
+import MainMenu from "./MainMenu.js";
 
 export function loseGame() {
 
@@ -20,7 +20,7 @@ export function loseGame() {
 	`
 
     document.getElementById("main-menu-button").addEventListener("click",(e)=>{
-        goToMainMenu();
+        MainMenu.makeActive()
     })
 }
 
@@ -43,6 +43,6 @@ export function winGame() {
 	`
 
     document.getElementById("continue-button").addEventListener("click",(e)=>{
-        goToLobby();
+        Lobby.makeActive()
     })
 }
