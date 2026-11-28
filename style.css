@@ -101,7 +101,12 @@ body, html {
   background: #aba591; /* Most browsers */
 }
 
-
+.player-stats {
+	font-size: 12pt;
+	border: 5px double darkgoldenrod;
+	background-color: #3b1222;
+	border-radius: 15px;
+}
 
 .opponent-card {
 	width: 50px;
@@ -314,14 +319,10 @@ body, html {
 }
 
 #opponent-hud {
-	text-align: left;
-	font-size: 24px;
 	padding: 5px;
 }
 
 #player-hud {
-	text-align: left;
-	font-size: 24px;
 	padding: 5px;
 }
 

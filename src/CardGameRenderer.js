@@ -56,8 +56,8 @@ export class CardGameRenderer {
 					
 					</div>
 
-					<div id="p2-stats">
-					${p2.name}: <br>
+					<div id="p2-stats" class="player-stats">
+					<h3>${p2.name}</h3>
 					[${p2.health} Health] <br>
 					[${p2.mana} Mana] <br>
 					[${p2.shield} Shield] <br>
@@ -81,8 +81,8 @@ export class CardGameRenderer {
 				
 				<div id="player-hud" class="shadow-bg" style="display:flex;justify-content: space-between;">
 
-					<div id="p1-stats">
-					${p1.name}: <br>
+					<div id="p1-stats" class="player-stats">
+					<h1>${p1.name}</h1>
 					[${p1.health} Health] <br>
 					[${p1.mana} Mana] <br>
 					[${p1.shield} Shield] <br>
