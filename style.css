@@ -77,12 +77,12 @@ body, html {
 	margin: 5px;
 	overflow-y: auto;
 
-	background-image: url("./textures/paper.jpg");
-	background-repeat: repeat;
-	background-size: 300px;
+	border: 5px double darkgoldenrod;
+	background-color: #3b1222;
+
 
 	color: black;
-	font-family: fantasy, serif;
+	font-family: Georgia, serif;
 	font-size: 13px;
 	line-height: 1.25;
 
@@ -101,33 +101,32 @@ body, html {
   background: #aba591; /* Most browsers */
 }
 
+
+
 .opponent-card {
 	width: 50px;
 	height: 90px;
 
 	margin: 5px;
 
-	background-image: url("./textures/paper.jpg");
-	background-repeat: repeat;
-	background-size: 300px;
+	border: 5px double darkgoldenrod;
+	background-color: #3b1222;
 	border-radius: 15px;
 
 	box-sizing: content-box;
 
+	content-visibility: hidden;
 
-	color: black;
 	display: flex;
 	flex-direction: column;
 	flex-shrink: 0;
 	padding: 0px;
+	font-family: Georgia, serif;
 
 	overflow-y: clip;
 	-ms-overflow-style: none;  /* IE and Edge */
 	scrollbar-width: thin;  /* Firefox */
 	scrollbar-color: #aba591 #8b8571; /* Firefox */
-
-	color: rgba(0,0,0,0);
-
 
 }
 
@@ -150,12 +149,9 @@ body, html {
 	margin: 5px;
 	overflow-y: auto;
 
-	background-image: url("./textures/paper.jpg");
-	background-repeat: repeat;
-	background-size: 300px;
+	content-visibility: visible;
 
 	color: black;
-	font-family: fantasy, serif;
 	font-size: 13px;
 	line-height: 1.25;
 
@@ -166,11 +162,15 @@ body, html {
 
 
 .rr-card-title {
-	margin: 4px 4px 4px;
+	border: 2px outset lightgray;
+	background-color: lightgray;
+	font-size: 8pt;
+	margin-bottom: 4px;
 }
 
 .rr-card-cost {
-	font-weight: bold;
+	background-color: lightgray;
+	font-size: 6pt;
 	margin-bottom: 4px;
 }
 
@@ -193,11 +193,16 @@ body, html {
 
 }
 
-
+.card-effect {
+	background-color: lightgray;
+	margin-bottom: 4px;
+	font-size: 8pt;
+}
 
 .trigger {
 	background-color: black;
-	opacity: 50%;
+	opacity: 100%;
+	font-size: 8pt;
 	color: white;
 	margin-bottom: 2px;
 }
@@ -304,11 +309,12 @@ body, html {
 
 #frontline {
 	min-height: 15px;
-	background-color: black;
+	border: 5px double darkgoldenrod;
+	background-color: #3b1222;
 }
 
 #opponent-hud {
-	text-align: right;
+	text-align: left;
 	font-size: 24px;
 	padding: 5px;
 }
