@@ -22,8 +22,6 @@ export function clearEvents() {
 export class GamePlayEvent {
 	constructor() {
 		this.state = "hasnt-started"
-		this.timeRemaining = 0
-
 		this.age = 0
 	}
 	process(deltaTime){
@@ -42,14 +40,15 @@ export class DeployCardEvent extends GamePlayEvent{
 		if (this.state === "hasnt-started"){
 			this.state = "in-progress"
 
-			/* deploy the card to the board */
+			/* add the card to the board */
 			let deployedCard = new DeployedCard(this.player.hand[this.num], this.player)
 			this.player.activeCards.push(deployedCard)
 
+			/* remove from players hand */
 			this.player.hand.splice(this.num, 1)
 			this.player.hand = [...this.player.deck.drawCards(1), ...this.player.hand ]
 
-			/* if applicable, trigger this card's entry effect */
+			/* trigger this card's entry effect */
 
 			eventQueue.splice(1,0,
 
@@ -57,6 +56,8 @@ export class DeployCardEvent extends GamePlayEvent{
 
 
 			)
+
+			/* trigger all greets */
 
 			for (let card of [...this.player.activeCards, ...this.player.opponent.activeCards]) {
 				if (card !== deployedCard) {
@@ -68,7 +69,7 @@ export class DeployCardEvent extends GamePlayEvent{
 			let handDiv = document.getElementById(this.player === this.player.cardGame.player1?"player-hand":"opponent-hand")
 
 			let shadowDiv = document.createElement("div")
-			shadowDiv.style.height = "150px"
+			//shadowDiv.style.height = "150px"
 
 			let shadowDiv2 = document.createElement("div")
 			shadowDiv2.style.height = "150px"
@@ -87,13 +88,14 @@ export class DeployCardEvent extends GamePlayEvent{
 			this.divFromHand.style.top = rect.top + "px"
 			this.divFromHand.style.left = rect.left + "px"
 
+			/* calculate the vector of the deployed card's movement */
 			let newRect = shadowDiv2.getBoundingClientRect()
 			let dX = ( newRect.left - rect.left ) - 50
-			let dY = newRect.top - rect.top
-
-			/* trigger the card to float up */
+			let dY =  newRect.top - rect.top
+			// if (this.player === this.player.cardGame.player2) dY += 15
+			/* trigger the card to float to its spot on the board */
 			this.divFromHand.animate([
-				{ transform: 'translateY(0px)'},
+				{ transform: 'translateY(0)'},
 				{ transform: `translateY(${dY}px) translateX(${dX}px)`},
 			],{
 				duration: 1000,
@@ -102,9 +104,22 @@ export class DeployCardEvent extends GamePlayEvent{
 				fill: 'forwards'
 			})
 
+			/* trigger the card to grow */
+			if (this.player === this.player.cardGame.player2) {
+				this.divFromHand.animate([
+					{ width: "50px", height: "90px" },
+					{ width: "100px", height: "150px" },
+				],{
+					duration: 1000,
+					easing: 'ease-in-out',
+					iterations: 1,
+					fill: 'forwards'
+				})
+			}
+
 			/* trigger the shadow card to shrink */
 			shadowDiv.animate([
-				{ width: '100px'},
+				{ width: this.player === this.player.cardGame.player1?'100px':'50px'},
 				{ width: '0'},
 			],{
 				duration: 1000,
