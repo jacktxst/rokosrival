@@ -2,7 +2,7 @@
 import {CardType, Effect, Targets, Trigger, TYPE} from "./CardDefinitions.js";
 import {assert} from "./Helpers.js"
 import { capitalize, escapeHtml } from './Helpers.js'
-import {formatCost, formatTrigger, formatCard, formatEffect, formatSelection} from './CardFormatHelpers.js'
+import {formatCost, formatTrigger, formatSelection} from './CardFormatHelpers.js'
 import * as Defs from "./CardDefinitions.js";
 
 export class Card {
