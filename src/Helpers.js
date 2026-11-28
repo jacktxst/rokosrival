@@ -67,3 +67,54 @@ export function showCardsInDiv(cards, div, cssClass) {
     div.appendChild(card.render(cssClass))
   }
 }
+
+export function getSelectionCandidates(selection, originator) {
+
+  let alignedCards = []
+  let candidates = []
+
+  switch (selection.targets.alignment) {
+    case "any":
+      alignedCards = [...originator.owner.activeCards, ...originator.owner.opponent.activeCards, originator.owner, originator.owner.opponent]
+      break;
+    case "friendly":
+      alignedCards = [...originator.owner.activeCards, originator.owner]
+      break;
+    case "opposing":
+      alignedCards = [...originator.owner.opponent.activeCards, originator.owner.opponent]
+      break;
+    default:
+      console.log(`unknown selection.targets.alignment: ${selection.targets.alignment}`)
+      break;
+  }
+
+  for (let deployedCard of alignedCards) {
+    if (selection.targets.types.includes( deployedCard.type.kind )) {
+      candidates.push(deployedCard)
+    }
+  }
+
+  return candidates;
+}
+
+export function cardMatchesTargets(card, targets, player) {
+
+  switch (targets.alignment) {
+    case "friendly":
+      if (card.owner !== player) return false;
+      break;
+    case "opposing":
+      if (card.owner !== player.opponent) return false;
+      break;
+    case "any":
+      break;
+  }
+
+  for ( let type of targets.types ) {
+
+    if (type === card.type.kind) return true;
+
+  }
+
+  return false;
+}
