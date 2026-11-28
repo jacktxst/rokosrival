@@ -41,19 +41,113 @@ export class Card {
 
 	renderDetails() {
 
-		function createEffectDiv(effect, trigger, effectsDiv) {
-			let effectDiv = document.createElement("div")
+		function createSelectionEditor(  container, selection, context  ) {
+			let backButton = document.createElement("button")
+			backButton.className ="cheat-button"
+			backButton.innerHTML="<"
+			backButton.addEventListener("click", (e) => {
+
+				createEffectDiv.bind(this)(context.effectDiv,context.effect,context.trigger,context.effectsDiv)
+
+			})
+
+			let changeKindButton = document.createElement("button")
+			changeKindButton.className ="cheat-button"
+			changeKindButton.innerHTML=">"
+			changeKindButton.addEventListener("click", (e) => {
+				const mapping = {"specified":"random","random":"each","each":"split among","split among":"self","self":"specified"}
+				selection.kind = mapping[selection.kind]
+				createSelectionEditor.bind(this)(container,selection,context)
+			})
+
+			let targetEditor = document.createElement("span")
+			createTargetEditor.bind(this)(targetEditor, selection.targets)
+
+			container.replaceChildren(
+				backButton,document.createElement("br"),
+				changeKindButton,
+				selection.kind,
+				targetEditor)
+		}
+
+		function createTargetEditor(container, targets) {
+
+			let changeAlignmentButton = document.createElement("button");
+			    changeAlignmentButton.className = "cheat-button"
+			    changeAlignmentButton.innerHTML = ">"
+			    changeAlignmentButton.addEventListener("click", (e) => {
+					const mapping = {"any":"friendly","friendly":"opposing","opposing":"any"};
+					targets.alignment = mapping[targets.alignment]
+					createTargetEditor.bind(this)(container, targets)
+				})
+
+			let types = document.createElement("span")
+
+			for (let kindIndex = 0; kindIndex < targets.types.length; kindIndex++) {
+				let remKindButton = document.createElement("button")
+				remKindButton.className ="cheat-button"
+				remKindButton.innerHTML = "-"
+				remKindButton.addEventListener("click", (e) => {
+					targets.types.splice(kindIndex, 1)
+					createTargetEditor.bind(this)(container, targets)
+				})
+
+				let modKindButton = document.createElement("button")
+				modKindButton.className ="cheat-button"
+				modKindButton.innerHTML = ">"
+				modKindButton.addEventListener("click", (e) => {
+					const mapping = {"player":"construct","construct":"summon","summon":"spell","spell":"player",}
+					targets.types[kindIndex] = mapping[targets.types[kindIndex]]
+					createTargetEditor.bind(this)(container, targets)
+				})
+
+				types.append(document.createElement("br"),remKindButton,modKindButton,targets.types[kindIndex])
+			}
+
+			let addKindButton = document.createElement("button")
+			addKindButton.className ="cheat-button"
+			addKindButton.innerHTML = "+kind"
+			addKindButton.addEventListener("click", (e) => {
+				targets.types.push("player")
+				createTargetEditor.bind(this)(container, targets)
+			})
+			types.append(document.createElement("br"),addKindButton)
+
+			let result = [
+				document.createElement("br"),
+				changeAlignmentButton,
+				targets.alignment,
+				types
+			];
+
+			container.replaceChildren(...result)
+
+			return result;
+		}
+
+		function createEffectDiv(effectDiv, effect, trigger, effectsDiv) {
+
+				effectDiv.replaceChildren()
+
 				effectDiv.style.marginTop = "5px"
 				effectDiv.style.marginLeft = "4px"
 
 				let removeEffectButton = document.createElement("button")
 					removeEffectButton.className ="cheat-button"
 					removeEffectButton.innerHTML="x"
-					removeEffectButton.addEventListener("click", (e) => {
+					removeEffectButton.addEventListener("click", ((e) => {
 						trigger.effects = this.triggers.filter(item => item !== effect)
 						effectsDiv.removeChild(effectDiv)
-					})
+					}).bind(this))
 				effectDiv.append(removeEffectButton)
+
+				let changeSelectionButton = document.createElement("button")
+				changeSelectionButton.className ="cheat-button"
+				changeSelectionButton.innerHTML="@"
+				changeSelectionButton.addEventListener("click", (e) => {
+					createSelectionEditor.bind(this)(effectDiv, effect.selection, {effectDiv:effectDiv,effect:effect,trigger:trigger,effectsDiv:effectsDiv})
+				})
+				effectDiv.append(changeSelectionButton)
 
 				let changeEffectButton = document.createElement("button")
 					changeEffectButton.className ="cheat-button"
@@ -70,20 +164,20 @@ export class Card {
 							discard:"attack"
 						}
 						effect.kind = mapping[effect.kind]
-						let changedDiv = createEffectDiv.bind(this)(effect, trigger, effectsDiv)
-						effectsDiv.insertBefore(changedDiv, effectDiv, )
-						effectsDiv.removeChild(effectDiv)
+						createEffectDiv.bind(this)(effectDiv, effect, trigger, effectsDiv)
+
 					})
 				effectDiv.append(changeEffectButton)
+
+
 
 				let amountUpButton = document.createElement("button")
 					amountUpButton.className ="cheat-button"
 					amountUpButton.innerHTML="+"
 					amountUpButton.addEventListener("click", (e) => {
 						effect.amount++;
-						let changedDiv = createEffectDiv.bind(this)(effect, trigger, effectsDiv)
-						effectsDiv.insertBefore(changedDiv, effectDiv, )
-						effectsDiv.removeChild(effectDiv)
+						createEffectDiv.bind(this)(effectDiv, effect, trigger, effectsDiv)
+
 					})
 
 				let amountDownButton = document.createElement("button")
@@ -91,9 +185,8 @@ export class Card {
 					amountDownButton.innerHTML="-"
 					amountDownButton.addEventListener("click", (e) => {
 						effect.amount--;
-						let changedDiv = createEffectDiv.bind(this)(effect, trigger, effectsDiv)
-						effectsDiv.insertBefore(changedDiv, effectDiv, )
-						effectsDiv.removeChild(effectDiv)
+						createEffectDiv.bind(this)(effectDiv, effect, trigger, effectsDiv)
+
 				})
 
 				const selectionStr = effect.selection?formatSelection(effect.selection):"";
@@ -133,7 +226,6 @@ export class Card {
 						break;
 				}
 
-			return effectDiv;
 		}
 
 		function createTriggerDetails(trigger) {
@@ -179,16 +271,20 @@ export class Card {
 			let effectsDiv = document.createElement("div")
 
 			for (let effect of trigger.effects) {
-				effectsDiv.append(createEffectDiv.bind(this)(effect,trigger,effectsDiv))
+				let effectDiv = document.createElement("div")
+				createEffectDiv.bind(this)(effectDiv,effect,trigger,effectsDiv)
+				effectsDiv.append(effectDiv)
 			}
 
 			let newEffectButton = document.createElement("button")
 			newEffectButton.className="cheat-button"
-			newEffectButton.innerHTML = "+"
+			newEffectButton.innerHTML = "+fx"
 			newEffectButton.addEventListener("click", ((e) => {
 				let effect = new Effect("destroy",1,{kind:"specified",targets:new Targets({types:["player"],alignment:"any"})})
 				trigger.effects.push(effect)
-				effectsDiv.append(createEffectDiv.bind(this)(effect,trigger,effectsDiv))
+				let effectDiv = document.createElement("div")
+				createEffectDiv.bind(this)(effectDiv,effect,trigger,effectsDiv)
+				effectsDiv.append(effectDiv)
 			}).bind(this))
 
 
