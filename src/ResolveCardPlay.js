@@ -22,8 +22,6 @@ export function clearEvents() {
 export class GamePlayEvent {
 	constructor() {
 		this.state = "hasnt-started"
-		this.timeRemaining = 0
-
 		this.age = 0
 	}
 	process(deltaTime){
@@ -32,12 +30,125 @@ export class GamePlayEvent {
 }
 
 export class DeployCardEvent extends GamePlayEvent{
-	constructor() {
+	constructor(num,player) {
 		super()
+		this.num = num
+		this.player = player
 	}
 	process(deltaTime){
+
+		const animTime = 500
+
+		if (this.state === "hasnt-started"){
+			this.state = "in-progress"
+
+			/* add the card to the board */
+			let deployedCard = new DeployedCard(this.player.hand[this.num], this.player)
+			this.player.activeCards.push(deployedCard)
+
+			/* remove from players hand */
+			this.player.hand.splice(this.num, 1)
+			this.player.hand = [...this.player.deck.drawCards(1), ...this.player.hand ]
+
+			/* trigger this card's entry effect */
+
+			eventQueue.splice(1,0,
+
+				new TriggerCardEvent( deployedCard, "entry" ),
+
+
+			)
+
+			/* trigger all greets */
+
+			for (let card of [...this.player.activeCards, ...this.player.opponent.activeCards]) {
+				if (card !== deployedCard) {
+					eventQueue.splice(1,0,new TriggerCardEvent( card, "greet", deployedCard ))
+				}
+			}
+
+
+			let handDiv = document.getElementById(this.player === this.player.cardGame.player1?"player-hand":"opponent-hand")
+
+			let shadowDiv = document.createElement("div")
+			//shadowDiv.style.height = "150px"
+
+			let shadowDiv2 = document.createElement("div")
+			shadowDiv2.style.height = "150px"
+
+			/* add the shadow to the active cards */
+			document.getElementById(this.player === this.player.cardGame.player1?"player-deployed-cards":"opponent-deployed-cards").append(shadowDiv2)
+
+			/* remove the card from the hand and replace it with the shadow */
+			this.divFromHand = handDiv.children[this.num]
+			let rect = this.divFromHand.getBoundingClientRect()
+			handDiv.replaceChild(shadowDiv, this.divFromHand)
+
+			/* add the card to the screen as a free floating object */
+			document.body.appendChild(this.divFromHand)
+			this.divFromHand.style.position = "absolute"
+			this.divFromHand.style.top = rect.top + "px"
+			this.divFromHand.style.left = rect.left + "px"
+
+			/* calculate the vector of the deployed card's movement */
+			let newRect = shadowDiv2.getBoundingClientRect()
+			let dX = ( newRect.left - rect.left ) - 50
+			let dY =  newRect.top - rect.top
+			// if (this.player === this.player.cardGame.player2) dY += 15
+			/* trigger the card to float to its spot on the board */
+			this.divFromHand.animate([
+				{ transform: 'translateY(0)'},
+				{ transform: `translateY(${dY}px) translateX(${dX}px)`},
+			],{
+				duration: animTime,
+				easing: 'ease-in-out',
+				iterations: 1,
+				fill: 'forwards'
+			})
+
+			/* trigger the card to grow */
+			if (this.player === this.player.cardGame.player2) {
+				this.divFromHand.animate([
+					{ width: "50px", height: "90px" },
+					{ width: "100px", height: "150px" },
+				],{
+					duration: animTime,
+					easing: 'ease-in-out',
+					iterations: 1,
+					fill: 'forwards'
+				})
+			}
+
+			/* trigger the shadow card to shrink */
+			shadowDiv.animate([
+				{ width: this.player === this.player.cardGame.player1?'100px':'50px'},
+				{ width: '0'},
+			],{
+				duration: animTime,
+				easing: 'ease-in-out',
+				iterations: 1,
+				fill: 'forwards'
+			})
+
+			/* trigger the other shadow card to grow */
+			shadowDiv2.animate([
+				{ width: '0'},
+				{ width: '100px'},
+			],{
+				duration: animTime,
+				easing: 'ease-in-out',
+				iterations: 1,
+				fill: 'forwards'
+			})
+
+		}
+
 		super.process(deltaTime)
-		if (this.age > 1000) eventQueue.splice(0,1)
+
+		if (this.age > animTime) {
+			game.renderer.renderBoard()
+			eventQueue.splice(0,1)
+		}
 	}
 }
 
@@ -262,7 +373,7 @@ export class ReturnControlEvent extends GamePlayEvent {
 
 export function renderQueueHTML() {
 	let html = ""
-
+	return html; // disabled
 	for (let e of eventQueue){
 		html += `
 		<div>${e.kind}</div>
