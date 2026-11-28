@@ -12,11 +12,16 @@ export class CardPlayerHuman extends CardPlayerBase {
 	end their turn 
 	*/
 
+	constructor(args) {
+		super(args);
+		this.playerKind = "Human"
+	}
+
 	doTurn() {
 
 		document.getElementById("end-turn-button").innerHTML = "End Turn"
 
-		let userCardDivs = document.getElementById("player-hand").children
+		let userCardDivs = document.getElementById("p1-hand").children
 		if (!userCardDivs) return
 
 		for(let i=0;i<userCardDivs.length;i++) {
@@ -61,8 +66,8 @@ export class CardPlayerHuman extends CardPlayerBase {
 
 		let selection = []
 
-		const opponentCardDivs = document.getElementById("opponent-deployed-cards").children
-		const playerCardDivs   = document.getElementById(  "player-deployed-cards").children
+		const opponentCardDivs = document.getElementById("p2-deployed-cards").children
+		const playerCardDivs   = document.getElementById(  "p1-deployed-cards").children
 
 
 		function prepareActiveCards(divs, player) {

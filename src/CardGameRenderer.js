@@ -40,8 +40,7 @@ export class CardGameRenderer {
 	*/
 	renderBoard(){ 
 
-
-		const opponent = this.cardGame.player2;
+		const p2 = this.cardGame.player2;
 		const p1 = this.cardGame.player1;
 
 		document.body.innerHTML = `
@@ -52,29 +51,29 @@ export class CardGameRenderer {
 
 				<div id="opponent-hud" class="shadow-bg" style="display: flex; justify-content: space-between;">
 
-					<div id="opponent-hand">
+					<div id="p2-hand">
 					
 					
 					</div>
 
 					<div id="rival-stats">
-					${opponent.name}: [${opponent.health} Health] [${opponent.mana} Mana] [${opponent.shield} Shield]
+					${p2.name}: [${p2.health} Health] [${p2.mana} Mana] [${p2.shield} Shield]
 
 					</div>
 				</div>
 
 				
 	
-				<div class="deployed-cards" id="opponent-deployed-cards">
+				<div class="deployed-cards" id="p2-deployed-cards">
 					
 				</div>
 	
 				<div id="frontline">
 						<div id="selection-prompt" style="color:white;"> </div>
-						<div id="end-turn-button" class="stone-button">  </div>
+						<div id="end-turn-button" class="stone-button"> ... </div>
 				</div>
 	
-				<div class="deployed-cards" id="player-deployed-cards">
+				<div class="deployed-cards" id="p1-deployed-cards">
 					
 				</div>
 		
@@ -84,7 +83,7 @@ export class CardGameRenderer {
 					${p1.name}: [${p1.health} Health] [${p1.mana} Mana] [${p1.shield} Shield]
 					</div>
 
-					<div id="player-hand">
+					<div id="p1-hand">
 					
 					</div>
 
@@ -93,10 +92,10 @@ export class CardGameRenderer {
 			
 		`;
 
-		showCardsInDiv(opponent.hand, document.getElementById("opponent-hand"), "opponent-card");
-		showCardsInDiv(opponent.activeCards, document.getElementById("opponent-deployed-cards"), "card");
-		showCardsInDiv(p1.activeCards, document.getElementById("player-deployed-cards"), "card");
-		showCardsInDiv(p1.hand, document.getElementById("player-hand"), "card");
+		showCardsInDiv(p2.hand, document.getElementById("p2-hand"), "opponent-card");
+		showCardsInDiv(p2.activeCards, document.getElementById("p2-deployed-cards"), "card");
+		showCardsInDiv(p1.activeCards, document.getElementById("p1-deployed-cards"), "card");
+		showCardsInDiv(p1.hand, document.getElementById("p1-hand"), "card");
 
 		// setupCheats()
 

@@ -5,6 +5,11 @@ import {winGame} from "./MenuGameOver.js";
 
 export class CardPlayerBot extends CardPlayerBase {
 
+	constructor(args) {
+		super(args);
+		this.playerKind = "Bot"
+	}
+
 	doTurn() {
 
 		if (!this.hasPlayed) {
