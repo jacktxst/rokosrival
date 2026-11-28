@@ -71,7 +71,7 @@ export class CardGameRenderer {
 				</div>
 	
 				<div id="frontline">
-						<div id="selection-prompt" style="color:white;"> </div>
+						<div id="selection-prompt"> </div>
 						<div id="end-turn-button" class="stone-button"> ... </div>
 				</div>
 	

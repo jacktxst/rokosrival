@@ -49,6 +49,19 @@ body, html {
     0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
+#selection-prompt {
+	position: absolute;
+	top:50%;
+	color: white;
+}
+
+#end-turn-button {
+	position: absolute;
+	top:50%;
+	right: 0px;
+	color: white;
+}
+
 .main-menu-button {
 	color: red;
 	text-shadow: darkred 10px 0 2px ;
