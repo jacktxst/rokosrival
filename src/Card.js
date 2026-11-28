@@ -295,9 +295,18 @@ export class Card {
 
 		const title = `${capitalize(this.type.kind)} (${ this.getHeaderNumber() })`
 
+		let changeKindButton = document.createElement("button")
+		changeKindButton.className ="cheat-button"
+		changeKindButton.innerHTML=">"
+		changeKindButton.addEventListener("click", ((e) => {
+			const mapping = {"player":"construct","construct":"summon","summon":"spell","spell":"player",}
+			this.type.kind = mapping[this.type.kind]
+			titleBar.replaceChildren(changeKindButton,escapeHtml(`${capitalize(this.type.kind)} (${ this.getHeaderNumber() })`))
+		}).bind(this))
+
 		let titleBar = document.createElement("h3")
 		titleBar.classList.add("rr-card-title")
-		titleBar.innerHTML = escapeHtml(title)
+		titleBar.append(changeKindButton,escapeHtml(title))
 
 		const costs = this.costs.map(formatCost)
 
