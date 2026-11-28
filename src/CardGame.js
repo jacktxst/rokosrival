@@ -18,8 +18,10 @@ export class CardGame {
 		this.player2 = player2
 		this.currentPlayer = player1
 		player1.cardGame = this
+		player1.pNumStr = "p1"
 		player1.opponent = player2
 		player2.cardGame = this
+		player2.pNumStr = "p2"
 		player2.opponent = player1
 		this.view = null
 	}

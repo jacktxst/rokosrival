@@ -56,7 +56,7 @@ export class CardGameRenderer {
 					
 					</div>
 
-					<div id="rival-stats">
+					<div id="p2-stats">
 					${p2.name}: [${p2.health} Health] [${p2.mana} Mana] [${p2.shield} Shield]
 
 					</div>
@@ -79,7 +79,7 @@ export class CardGameRenderer {
 		
 				<div id="player-hud" class="shadow-bg" style="display:flex; flex-direction: row;">
 
-					<div id="roko-stats">
+					<div id="p1-stats">
 					${p1.name}: [${p1.health} Health] [${p1.mana} Mana] [${p1.shield} Shield]
 					</div>
 
@@ -92,7 +92,7 @@ export class CardGameRenderer {
 			
 		`;
 
-		showCardsInDiv(p2.hand, document.getElementById("p2-hand"), "opponent-card");
+		showCardsInDiv(p2.hand, document.getElementById("p2-hand"), "card");
 		showCardsInDiv(p2.activeCards, document.getElementById("p2-deployed-cards"), "card");
 		showCardsInDiv(p1.activeCards, document.getElementById("p1-deployed-cards"), "card");
 		showCardsInDiv(p1.hand, document.getElementById("p1-hand"), "card");

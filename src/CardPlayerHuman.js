@@ -21,7 +21,7 @@ export class CardPlayerHuman extends CardPlayerBase {
 
 		document.getElementById("end-turn-button").innerHTML = "End Turn"
 
-		let userCardDivs = document.getElementById("p1-hand").children
+		let userCardDivs = document.getElementById(this.pNumStr+"-hand").children
 		if (!userCardDivs) return
 
 		for(let i=0;i<userCardDivs.length;i++) {
@@ -66,8 +66,8 @@ export class CardPlayerHuman extends CardPlayerBase {
 
 		let selection = []
 
-		const opponentCardDivs = document.getElementById("p2-deployed-cards").children
-		const playerCardDivs   = document.getElementById(  "p1-deployed-cards").children
+		const opponentCardDivs = document.getElementById(this.opponent.pNumStr+"-deployed-cards").children
+		const playerCardDivs   = document.getElementById(  this.pNumStr+"-deployed-cards").children
 
 
 		function prepareActiveCards(divs, player) {
@@ -103,7 +103,7 @@ export class CardPlayerHuman extends CardPlayerBase {
 
 		if (candidates.includes( this )) {
 
-			const rokoDiv = document.getElementById("roko-stats")
+			const rokoDiv = document.getElementById(this.pNumStr+"-stats")
 
 			rokoDiv.classList.add("card-hoverable")
 			rokoDiv.addEventListener("click", (e)=>{
@@ -127,7 +127,7 @@ export class CardPlayerHuman extends CardPlayerBase {
 
 		if (candidates.includes( this.opponent )) {
 
-			const rivalDiv = document.getElementById("rival-stats")
+			const rivalDiv = document.getElementById(this.opponent.pNumStr+"-stats")
 
 			rivalDiv.classList.add("card-hoverable")
 			rivalDiv.addEventListener("click", (e)=>{

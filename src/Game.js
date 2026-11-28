@@ -59,6 +59,17 @@ export class Game {
 		this.cardGame.beginGame()
 
 	}
+
+	beginLocalPvp() {
+		this.init()
+		let p1   = new CardPlayerHuman({ deck:new CardDeck(this.cardLibrary.getRandomDeck(50)), name: "p1"})
+		let p2   = new CardPlayerHuman({ deck:new CardDeck(this.cardLibrary.getRandomDeck(50)), name: "p2"})
+		this.cardGame = new CardGame(p1, p2)
+
+		this.renderer = new CardGameRenderer(this.cardGame)
+
+		this.cardGame.beginGame()
+	}
 }
 
 export let game = new Game();

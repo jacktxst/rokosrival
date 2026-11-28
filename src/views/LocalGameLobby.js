@@ -30,6 +30,12 @@ export default {
 
         })
 
+        document.getElementById("ready-button").addEventListener("click",(e)=>{
+
+            game.beginLocalPvp()
+
+        })
+
 
     }
 
