@@ -4,7 +4,7 @@
 
 */
 import { DeployedCard } from './DeployedCard.js'
-import { TriggerCardEvent, ReturnControlEvent, eventQueue } from './ResolveCardPlay.js'
+import {TriggerCardEvent, ReturnControlEvent, eventQueue, DeployCardEvent} from './ResolveCardPlay.js'
 import { CardDeck } from './CardDeck.js'
 
 export class CardPlayerBase {
@@ -93,8 +93,12 @@ export class CardPlayerBase {
 		let deployedCard = new DeployedCard(card, this)
 		this.activeCards.push(deployedCard)
 
-		/* if applicable, trigger this card's entry effect */
+		eventQueue.push(
+			new DeployCardEvent()
+		)
 
+		/* if applicable, trigger this card's entry effect */
+		
 		eventQueue.push(  
 
 			new TriggerCardEvent( deployedCard, "entry" ),

@@ -36,7 +36,8 @@ export class DeployCardEvent extends GamePlayEvent{
 		super()
 	}
 	process(deltaTime){
-
+		super.process(deltaTime)
+		if (this.age > 1000) eventQueue.splice(0,1)
 	}
 }
 
