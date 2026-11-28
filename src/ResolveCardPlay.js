@@ -32,12 +32,86 @@ export class GamePlayEvent {
 }
 
 export class DeployCardEvent extends GamePlayEvent{
-	constructor() {
+	constructor(num,player) {
 		super()
+		this.num = num
+		this.player = player
 	}
 	process(deltaTime){
+
+		if (this.state === "hasnt-started"){
+			this.state = "in-progress"
+
+			/* deploy the card to the board */
+			let deployedCard = new DeployedCard(this.player.hand[this.num], this.player)
+			this.player.activeCards.push(deployedCard)
+
+			this.player.hand.splice(this.num, 1)
+			this.player.hand = [...this.player.deck.drawCards(1), ...this.player.hand ]
+
+			/* if applicable, trigger this card's entry effect */
+
+			eventQueue.splice(1,0,
+
+				new TriggerCardEvent( deployedCard, "entry" ),
+
+
+			)
+
+			for (let card of [...this.player.activeCards, ...this.player.opponent.activeCards]) {
+				if (card !== deployedCard) {
+					eventQueue.splice(1,0,new TriggerCardEvent( card, "greet", deployedCard ))
+				}
+			}
+
+
+			let handDiv = document.getElementById(this.player === this.player.cardGame.player1?"player-hand":"opponent-hand")
+
+			let shadowDiv = document.createElement("div")
+			shadowDiv.style.height = 150
+
+			/* remove the card from the hand and replace it with the shadow */
+			this.divFromHand = handDiv.children[this.num]
+			let rect = this.divFromHand.getBoundingClientRect()
+			handDiv.replaceChild(shadowDiv, this.divFromHand)
+
+			/* add the card to the screen as a free floating object */
+			document.body.appendChild(this.divFromHand)
+			this.divFromHand.style.position = "absolute"
+			this.divFromHand.style.top = rect.top + "px"
+			this.divFromHand.style.left = rect.left + "px"
+
+			/* trigger the card to float up */
+			this.divFromHand.animate([
+				{ transform: 'translateY(0px)'},
+				{ transform: 'translateY(-100px)'},
+			],{
+				duration: 1000,
+				easing: 'ease-in-out',
+				iterations: 1,
+				fill: 'forwards'
+			})
+
+			/* trigger the shadow card to shrink */
+			shadowDiv.animate([
+				{ width: '100px'},
+				{ width: '0'},
+			],{
+				duration: 1000,
+				easing: 'ease-in-out',
+				iterations: 1,
+				fill: 'forwards'
+			})
+
+
+		}
+
 		super.process(deltaTime)
-		if (this.age > 1000) eventQueue.splice(0,1)
+
+		if (this.age > 1000) {
+			game.renderer.renderBoard()
+			eventQueue.splice(0,1)
+		}
 	}
 }
 

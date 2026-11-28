@@ -89,48 +89,17 @@ export class CardPlayerBase {
 		this.played_card_i = i
 		this.played_card = this.hand[i]
 		
-		/* deploy the card to the board */
-		let deployedCard = new DeployedCard(card, this)
-		this.activeCards.push(deployedCard)
+
 
 		eventQueue.push(
-			new DeployCardEvent()
+			new DeployCardEvent(i,this) // deploy card logic actually handled by this event
 		)
-
-		/* if applicable, trigger this card's entry effect */
-		
-		eventQueue.push(  
-
-			new TriggerCardEvent( deployedCard, "entry" ),
-			
-
-		)
-
-		for (let card of [...this.activeCards, ...this.opponent.activeCards]) {
-			if (card !== deployedCard) {
-				eventQueue.push(new TriggerCardEvent( card, "greet", deployedCard ))
-			}
-		}
 
 		eventQueue.push(
 			new ReturnControlEvent()
 		)
 
-		
-		// remove card from hand and draw another
-
-		this.hand.splice(i, 1)
-		this.hand = [...this.hand, ...this.deck.drawCards(1)]
-
-		// card play animation
-
-		// a side effect of this function is it disables input to the game
-
 		this.view.renderBoard()
-
-		// this.doTurn()
-
-		/* give control to the current player after animation plays */
 
 	}
 
