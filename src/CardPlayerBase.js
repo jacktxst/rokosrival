@@ -4,8 +4,9 @@
 
 */
 import { DeployedCard } from './DeployedCard.js'
-import {TriggerCardEvent, ReturnControlEvent, eventQueue, DeployCardEvent} from './ResolveCardPlay.js'
+import {TriggerCardEvent, ReturnControlEvent, eventQueue, DeployCardEvent, clearEvents} from './ResolveCardPlay.js'
 import { CardDeck } from './CardDeck.js'
+import {endGame} from "./views/GameOver.js";
 
 export class CardPlayerBase {
 
@@ -122,6 +123,11 @@ export class CardPlayerBase {
 		if (this.health <= 0) {
 			this.fizzle()
 		}
+	}
+
+	fizzle() {
+		clearEvents()
+		endGame(this.opponent)
 	}
 
 }

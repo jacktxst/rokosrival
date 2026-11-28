@@ -97,10 +97,26 @@ export class CardGameRenderer {
 			
 		`;
 
-		showCardsInDiv(p2.hand, document.getElementById("p2-hand"), (this.cardGame.currentPlayer === p2)&&(p2.playerKind==="Human")?"card":"opponent-card");
-		showCardsInDiv(p2.activeCards, document.getElementById("p2-deployed-cards"), "card");
-		showCardsInDiv(p1.activeCards, document.getElementById("p1-deployed-cards"), "card");
-		showCardsInDiv(p1.hand, document.getElementById("p1-hand"), (this.cardGame.currentPlayer === p1)&&(p1.playerKind==="Human")?"card":"opponent-card");
+		showCardsInDiv(
+			p2.hand,
+			document.getElementById("p2-hand"),
+			(this.cardGame.currentPlayer === p2)&&(p2.playerKind==="Human")?"card":"opponent-card"
+		);
+		showCardsInDiv(
+			p2.activeCards,
+			document.getElementById("p2-deployed-cards"),
+			"card"
+		);
+		showCardsInDiv(
+			p1.activeCards,
+			document.getElementById("p1-deployed-cards"),
+			"card"
+		);
+		showCardsInDiv(
+			p1.hand,
+			document.getElementById("p1-hand"),
+			(this.cardGame.currentPlayer === p1)&&(p1.playerKind==="Human")?"card":"opponent-card"
+		);
 
 		// setupCheats()
 
