@@ -4,6 +4,6 @@
 
 */
 
-import { goToMainMenu } from './MenuMain.js'
+import MainMenu from './views/MainMenu.js'
 
-goToMainMenu()
+MainMenu.makeActive()

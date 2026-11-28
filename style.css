@@ -265,10 +265,7 @@ body, html {
 	right: 0px;
 }
 
-#opponent-hand {
-	display: flex;
-	flex-direction: row;
-}
+
 
 
 
@@ -290,13 +287,13 @@ body, html {
 
 #opponent-hud {
 	text-align: right;
-	font-size: 48px;
+	font-size: 24px;
 	padding: 5px;
 }
 
 #player-hud {
 	text-align: left;
-	font-size: 48px;
+	font-size: 24px;
 	padding: 5px;
 }
 
@@ -314,8 +311,13 @@ body, html {
 	justify-content: space-between;
 }
 
-#player-hand {
-	width: 100%;
+#p2-hand {
+	display: flex;
+	flex-direction: row;
+}
+
+#p1-hand {
+	/*width: 100%;*/
 	display: flex;
 	justify-content: right;
 	flex-direction: row;

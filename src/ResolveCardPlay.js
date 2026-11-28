@@ -68,7 +68,7 @@ export class DeployCardEvent extends GamePlayEvent{
 			}
 
 
-			let handDiv = document.getElementById(this.player === this.player.cardGame.player1?"player-hand":"opponent-hand")
+			let handDiv = document.getElementById(this.player === this.player.cardGame.player1?"p1-hand":"p2-hand")
 
 			let shadowDiv = document.createElement("div")
 			//shadowDiv.style.height = "150px"
@@ -77,7 +77,7 @@ export class DeployCardEvent extends GamePlayEvent{
 			shadowDiv2.style.height = "150px"
 
 			/* add the shadow to the active cards */
-			document.getElementById(this.player === this.player.cardGame.player1?"player-deployed-cards":"opponent-deployed-cards").append(shadowDiv2)
+			document.getElementById(this.player === this.player.cardGame.player1?"p1-deployed-cards":"p2-deployed-cards").append(shadowDiv2)
 
 			/* remove the card from the hand and replace it with the shadow */
 			this.divFromHand = handDiv.children[this.num]

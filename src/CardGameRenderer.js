@@ -40,8 +40,7 @@ export class CardGameRenderer {
 	*/
 	renderBoard(){ 
 
-
-		const opponent = this.cardGame.player2;
+		const p2 = this.cardGame.player2;
 		const p1 = this.cardGame.player1;
 
 		document.body.innerHTML = `
@@ -52,39 +51,44 @@ export class CardGameRenderer {
 
 				<div id="opponent-hud" class="shadow-bg" style="display: flex; justify-content: space-between;">
 
-					<div id="opponent-hand">
+					<div id="p2-hand">
 					
 					
 					</div>
 
-					<div id="rival-stats">
-					${opponent.name}: [${opponent.health} Health] [${opponent.mana} Mana] [${opponent.shield} Shield]
-
+					<div id="p2-stats">
+					${p2.name}: <br>
+					[${p2.health} Health] <br>
+					[${p2.mana} Mana] <br>
+					[${p2.shield} Shield] <br>
 					</div>
 				</div>
 
 				
 	
-				<div class="deployed-cards" id="opponent-deployed-cards">
+				<div class="deployed-cards" id="p2-deployed-cards">
 					
 				</div>
 	
 				<div id="frontline">
 						<div id="selection-prompt" style="color:white;"> </div>
-						<div id="end-turn-button" class="stone-button">  </div>
+						<div id="end-turn-button" class="stone-button"> ... </div>
 				</div>
 	
-				<div class="deployed-cards" id="player-deployed-cards">
+				<div class="deployed-cards" id="p1-deployed-cards">
 					
 				</div>
-		
-				<div id="player-hud" class="shadow-bg" style="display:flex; flex-direction: row;">
+				
+				<div id="player-hud" class="shadow-bg" style="display:flex;justify-content: space-between;">
 
-					<div id="roko-stats">
-					${p1.name}: [${p1.health} Health] [${p1.mana} Mana] [${p1.shield} Shield]
+					<div id="p1-stats">
+					${p1.name}: <br>
+					[${p1.health} Health] <br>
+					[${p1.mana} Mana] <br>
+					[${p1.shield} Shield] <br>
 					</div>
 
-					<div id="player-hand">
+					<div id="p1-hand">
 					
 					</div>
 
@@ -93,10 +97,26 @@ export class CardGameRenderer {
 			
 		`;
 
-		showCardsInDiv(opponent.hand, document.getElementById("opponent-hand"), "opponent-card");
-		showCardsInDiv(opponent.activeCards, document.getElementById("opponent-deployed-cards"), "card");
-		showCardsInDiv(p1.activeCards, document.getElementById("player-deployed-cards"), "card");
-		showCardsInDiv(p1.hand, document.getElementById("player-hand"), "card");
+		showCardsInDiv(
+			p2.hand,
+			document.getElementById("p2-hand"),
+			(this.cardGame.currentPlayer === p2)&&(p2.playerKind==="Human")?"card":"opponent-card"
+		);
+		showCardsInDiv(
+			p2.activeCards,
+			document.getElementById("p2-deployed-cards"),
+			"card"
+		);
+		showCardsInDiv(
+			p1.activeCards,
+			document.getElementById("p1-deployed-cards"),
+			"card"
+		);
+		showCardsInDiv(
+			p1.hand,
+			document.getElementById("p1-hand"),
+			(this.cardGame.currentPlayer === p1)&&(p1.playerKind==="Human")?"card":"opponent-card"
+		);
 
 		// setupCheats()
 
