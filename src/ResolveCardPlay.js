@@ -68,7 +68,13 @@ export class DeployCardEvent extends GamePlayEvent{
 			let handDiv = document.getElementById(this.player === this.player.cardGame.player1?"player-hand":"opponent-hand")
 
 			let shadowDiv = document.createElement("div")
-			shadowDiv.style.height = 150
+			shadowDiv.style.height = "150px"
+
+			let shadowDiv2 = document.createElement("div")
+			shadowDiv2.style.height = "150px"
+
+			/* add the shadow to the active cards */
+			document.getElementById(this.player === this.player.cardGame.player1?"player-deployed-cards":"opponent-deployed-cards").append(shadowDiv2)
 
 			/* remove the card from the hand and replace it with the shadow */
 			this.divFromHand = handDiv.children[this.num]
@@ -81,10 +87,14 @@ export class DeployCardEvent extends GamePlayEvent{
 			this.divFromHand.style.top = rect.top + "px"
 			this.divFromHand.style.left = rect.left + "px"
 
+			let newRect = shadowDiv2.getBoundingClientRect()
+			let dX = ( newRect.left - rect.left ) - 50
+			let dY = newRect.top - rect.top
+
 			/* trigger the card to float up */
 			this.divFromHand.animate([
 				{ transform: 'translateY(0px)'},
-				{ transform: 'translateY(-100px)'},
+				{ transform: `translateY(${dY}px) translateX(${dX}px)`},
 			],{
 				duration: 1000,
 				easing: 'ease-in-out',
@@ -103,6 +113,16 @@ export class DeployCardEvent extends GamePlayEvent{
 				fill: 'forwards'
 			})
 
+			/* trigger the other shadow card to grow */
+			shadowDiv2.animate([
+				{ width: '0'},
+				{ width: '100px'},
+			],{
+				duration: 1000,
+				easing: 'ease-in-out',
+				iterations: 1,
+				fill: 'forwards'
+			})
 
 		}
 
