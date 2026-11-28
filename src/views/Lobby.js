@@ -26,13 +26,13 @@ export default{
 
 		<div id="lobby">
 
-			<div id="exit-button" class="stone-button">
+			<div id="exit-button" class="main-menu-button">
 				Exit To Main Menu
 			</div> 
 			
 			<h1 class="shadow-bg"> Match No.: ${game.matchNumber} </h1>
 
-			<div id="ready-button" class="stone-button">
+			<div id="ready-button" class="main-menu-button">
 				Ready
 			</div> 
 			

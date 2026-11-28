@@ -1,5 +1,5 @@
 body, html {
-	background-image: url("./textures/wood2.png");
+	background-color:black;
 	padding: 0px;
 	margin: 0px;
 }
@@ -51,13 +51,17 @@ body, html {
 
 .main-menu-button {
 	color: red;
+	text-shadow: darkred 10px 0 2px ;
+
 	margin-top:5px;
 	margin-bottom:5px;
 }
 
 .main-menu-button:hover {
 	color: white;
-	text-shadow: 0 0 10px #00f3ff;
+	text-shadow: white 10px 0 5px ;
+
+	background-color: #8b8571;
 }
 
 .shadow-bg {
@@ -278,6 +282,7 @@ body, html {
 
 #main-menu-title {
 	color: white;
+	text-shadow: white 120px 20px 5px ;
 	font-size: 48pt;
 }
 
