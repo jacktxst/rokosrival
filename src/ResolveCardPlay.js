@@ -37,6 +37,8 @@ export class DeployCardEvent extends GamePlayEvent{
 	}
 	process(deltaTime){
 
+		const animTime = 500
+
 		if (this.state === "hasnt-started"){
 			this.state = "in-progress"
 
@@ -98,7 +100,7 @@ export class DeployCardEvent extends GamePlayEvent{
 				{ transform: 'translateY(0)'},
 				{ transform: `translateY(${dY}px) translateX(${dX}px)`},
 			],{
-				duration: 1000,
+				duration: animTime,
 				easing: 'ease-in-out',
 				iterations: 1,
 				fill: 'forwards'
@@ -110,7 +112,7 @@ export class DeployCardEvent extends GamePlayEvent{
 					{ width: "50px", height: "90px" },
 					{ width: "100px", height: "150px" },
 				],{
-					duration: 1000,
+					duration: animTime,
 					easing: 'ease-in-out',
 					iterations: 1,
 					fill: 'forwards'
@@ -122,7 +124,7 @@ export class DeployCardEvent extends GamePlayEvent{
 				{ width: this.player === this.player.cardGame.player1?'100px':'50px'},
 				{ width: '0'},
 			],{
-				duration: 1000,
+				duration: animTime,
 				easing: 'ease-in-out',
 				iterations: 1,
 				fill: 'forwards'
@@ -133,7 +135,7 @@ export class DeployCardEvent extends GamePlayEvent{
 				{ width: '0'},
 				{ width: '100px'},
 			],{
-				duration: 1000,
+				duration: animTime,
 				easing: 'ease-in-out',
 				iterations: 1,
 				fill: 'forwards'
@@ -143,7 +145,7 @@ export class DeployCardEvent extends GamePlayEvent{
 
 		super.process(deltaTime)
 
-		if (this.age > 1000) {
+		if (this.age > animTime) {
 			game.renderer.renderBoard()
 			eventQueue.splice(0,1)
 		}
