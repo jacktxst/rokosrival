@@ -194,6 +194,9 @@ export class Card {
 				let to = effect.selection? (effect.selection.kind === Defs.SELECTION.SPLIT ? "" : " to "):"";
 
 				switch (effect.kind) {
+					case Defs.EFFECT.DEPLOY_SUBCARD:
+						effectDiv.append("Deploy: ", ...effect.card.renderDetails())
+						break;
 					case Defs.EFFECT.ATTACK:
 						effectDiv.append("Deal ", amountDownButton, effect.amount, amountUpButton, " damage ", to, selectionStr)
 						break;
