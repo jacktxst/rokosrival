@@ -193,75 +193,71 @@ export class GatherTargetsEvent extends GamePlayEvent {
 	process(deltaTime){
 		if (this.state === "in-progress") return;
 
-
-
 		this.state = "in-progress"
-		console.log(`${this.originator.owner.name} gather targets for ${this.effect.kind}`)
+		// console.log(`${this.originator.owner.name} gather targets for ${this.effect.kind}`)
 		if (!this.effect.selection) {
-			console.log("no selection required, skipping...")
+			// console.log("no selection required, skipping...")
 			eventQueue.splice(0,1)
+			return
+		}
 
-		} else {
+		switch( this.effect.selection.kind ) {
+			case "specified":
+			case "split among":
+			{
 
-			switch (this.effect.selection.kind) {
-				case "specified":
-				case "split among":
+				if (this.originator.owner.playerKind === "Human")
+				{
 					this.originator.div?.animate([
-						{ boxShadow: "0px 0px 75px 5px rgba(45,255,196,0.)" },
+						{ boxShadow: "0px 0px 75px 5px rgba(45,255,196,0.0)" },
 						{ boxShadow: "0px 0px 75px 5px rgba(45,255,196,0.9)" },
 					],{
-						duration: 100,
+						duration: 125,
 						easing: 'ease-in-out',
 						iterations: 1,
 						fill: 'forwards'
-					})
-					break;
-				default:
-					break;
+					});
+					eventQueue[1].skipFadeIn = true;
+				}
+
+				const candidates = getSelectionCandidates(this.effect.selection, this.originator)
+
+				this.originator.owner.selectFromCandidates(this.effect.selection.kind==="split among"?99 : 1, candidates, (targets)=>{
+					eventQueue.splice(0,1)
+					eventQueue[0].targetList = targets
+				})
 			}
-
-			switch( this.effect.selection.kind ) {
-				case "specified":
-				case "split among":
-				{
-					const candidates = getSelectionCandidates(this.effect.selection, this.originator)
-
-					this.originator.owner.selectFromCandidates(this.effect.selection.kind==="split among"?99 : 1, candidates, (targets)=>{
-						eventQueue.splice(0,1)
-						eventQueue[0].targetList = targets
-					})
-				}
-					break;
-				case "random":
-				{
-					const candidates = getSelectionCandidates(this.effect.selection, this.originator)
-					eventQueue.splice(0,1)
-					eventQueue[0].targetList = [ candidates[ randomInt( Math.random, 0, candidates.length - 1 ) ] ]
-				}
-					break;
-				case "each":
-				{
-					const candidates = getSelectionCandidates(this.effect.selection, this.originator)
-					eventQueue.splice(0,1)
-					eventQueue[0].targetList = candidates
-				}
-					break;
-
-				case "self":
-				{
-					eventQueue.splice(0,1)
-					if (this.originator.type.kind === "spell") {
-						eventQueue[0].targetList = [this.originator.owner]
-					} else {
-						eventQueue[0].targetList = [this.originator]
-					}
-				}
-					break;
-				default:
-					console.log(`unknown selection mode! ${this.effect.selection.kind}`)
-					break;
+				break;
+			case "random":
+			{
+				const candidates = getSelectionCandidates(this.effect.selection, this.originator)
+				eventQueue.splice(0,1)
+				eventQueue[0].targetList = [ candidates[ randomInt( Math.random, 0, candidates.length - 1 ) ] ]
 			}
+				break;
+			case "each":
+			{
+				const candidates = getSelectionCandidates(this.effect.selection, this.originator)
+				eventQueue.splice(0,1)
+				eventQueue[0].targetList = candidates
+			}
+				break;
+
+			case "self":
+			{
+				eventQueue.splice(0,1)
+				if (this.originator.type.kind === "spell") {
+					eventQueue[0].targetList = [this.originator.owner]
+				} else {
+					eventQueue[0].targetList = [this.originator]
+				}
+			}
+				break;
+			default:
+				console.log(`unknown selection mode! ${this.effect.selection.kind}`)
+				break;
 		}
+
 	}
 }
 
@@ -278,15 +274,27 @@ export class AnimateEffectEvent extends GamePlayEvent {
 
 		if (this.state === "hasnt-started") {
 
-			this.originator.div?.animate([
-				{ boxShadow: "0px 0px 157px 45px rgba(45,255,196,0.)" },
-				{ boxShadow: "0px 0px 157px 45px rgba(45,255,196,0.9)" },
-			],{
-				duration: 500,
-				easing: 'ease-in-out',
-				iterations: 1,
-				fill: 'forwards'
-			})
+			if (this.skipFadeIn)
+				this.originator.div?.animate([
+					{ boxShadow: "0px 0px 75px 5px rgba(45,255,196,0.9)" },
+					{ boxShadow: "0px 0px 75px 5px rgba(45,255,196,0.0)" },
+				],{
+					duration: 1000,
+					easing: 'ease-in-out',
+					iterations: 1,
+					fill: 'forwards'
+				})
+			else
+				this.originator.div?.animate([
+					{ boxShadow: "0px 0px 75px 5px rgba(45,255,196,0.0)" },
+					{ boxShadow: "0px 0px 75px 5px rgba(45,255,196,0.9)" },
+					{ boxShadow: "0px 0px 75px 5px rgba(45,255,196,0.0)" },
+				],{
+					duration: 1000,
+					easing: 'ease-in-out',
+					iterations: 1,
+					fill: 'forwards'
+				})
 
 			this.state = "in-progress"
 			console.log(`animate-effect ${this.effect.kind} ${this.targetList[0]?.type.kind || "none"}...`)
