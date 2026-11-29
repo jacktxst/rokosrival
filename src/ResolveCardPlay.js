@@ -192,64 +192,72 @@ export class GatherTargetsEvent extends GamePlayEvent {
 	}
 	process(deltaTime){
 		if (this.state === "in-progress") return;
+
 		this.state = "in-progress"
-		console.log(`${this.originator.owner.name} gather targets for ${this.effect.kind}`)
+		// console.log(`${this.originator.owner.name} gather targets for ${this.effect.kind}`)
 		if (!this.effect.selection) {
-			console.log("no selection required, skipping...")
+			// console.log("no selection required, skipping...")
 			eventQueue.splice(0,1)
-
-		} else {
-			switch( this.effect.selection.kind ) {
-
-				case "specified":
-				{
-					const candidates = getSelectionCandidates(this.effect.selection, this.originator)
-
-					this.originator.owner.selectFromCandidates(1, candidates, (targets)=>{
-						eventQueue.splice(0,1)
-						eventQueue[0].targetList = targets
-					})
-				}
-					break;
-				case "random":
-				{
-					const candidates = getSelectionCandidates(this.effect.selection, this.originator)
-					eventQueue.splice(0,1)
-					eventQueue[0].targetList = [ candidates[ randomInt( Math.random, 0, candidates.length - 1 ) ] ]
-				}
-					break;
-				case "each":
-				{
-					const candidates = getSelectionCandidates(this.effect.selection, this.originator)
-					eventQueue.splice(0,1)
-					eventQueue[0].targetList = candidates
-				}
-					break;
-				case "split among":
-				{
-					const candidates = getSelectionCandidates(this.effect.selection, this.originator)
-
-					this.originator.owner.selectFromCandidates(99, candidates, (targets)=>{
-						eventQueue.splice(0,1)
-						eventQueue[0].targetList = targets
-					})
-				}
-					break;
-				case "self":
-				{
-					eventQueue.splice(0,1)
-					if (this.originator.type.kind === "spell") {
-						eventQueue[0].targetList = [this.originator.owner]
-					} else {
-						eventQueue[0].targetList = [this.originator]
-					}
-				}
-					break;
-				default:
-					console.log(`unknown selection mode! ${this.effect.selection.kind}`)
-					break;
-			}
+			return
 		}
+
+		switch( this.effect.selection.kind ) {
+			case "specified":
+			case "split among":
+			{
+
+				if (this.originator.owner.playerKind === "Human")
+				{
+					this.originator.div?.animate([
+						{ boxShadow: "0px 0px 75px 5px rgba(45,255,196,0.0)" },
+						{ boxShadow: "0px 0px 75px 5px rgba(45,255,196,0.9)" },
+					],{
+						duration: 125,
+						easing: 'ease-in-out',
+						iterations: 1,
+						fill: 'forwards'
+					});
+					eventQueue[1].skipFadeIn = true;
+				}
+
+				const candidates = getSelectionCandidates(this.effect.selection, this.originator)
+
+				this.originator.owner.selectFromCandidates(this.effect.selection.kind==="split among"?99 : 1, candidates, (targets)=>{
+					eventQueue.splice(0,1)
+					eventQueue[0].targetList = targets
+				})
+			}
+				break;
+			case "random":
+			{
+				const candidates = getSelectionCandidates(this.effect.selection, this.originator)
+				eventQueue.splice(0,1)
+				eventQueue[0].targetList = [ candidates[ randomInt( Math.random, 0, candidates.length - 1 ) ] ]
+			}
+				break;
+			case "each":
+			{
+				const candidates = getSelectionCandidates(this.effect.selection, this.originator)
+				eventQueue.splice(0,1)
+				eventQueue[0].targetList = candidates
+			}
+				break;
+
+			case "self":
+			{
+				eventQueue.splice(0,1)
+				if (this.originator.type.kind === "spell") {
+					eventQueue[0].targetList = [this.originator.owner]
+				} else {
+					eventQueue[0].targetList = [this.originator]
+				}
+			}
+				break;
+			default:
+				console.log(`unknown selection mode! ${this.effect.selection.kind}`)
+				break;
+		}
+
 	}
 }
 
@@ -265,8 +273,38 @@ export class AnimateEffectEvent extends GamePlayEvent {
 	process(deltaTime){
 
 		if (this.state === "hasnt-started") {
+
+			/* skip animating effects that have no targets/do nothing */
+			if (this.effect.kind !== "deploySubcard" && this.targetList.length === 0) {
+				eventQueue.splice(0,1);
+				return;
+			}
+
+			/* glow animation around the card from which the effect originates */
+			if (this.skipFadeIn)
+				this.originator.div?.animate([
+					{ boxShadow: "0px 0px 75px 5px rgba(45,255,196,0.9)" },
+					{ boxShadow: "0px 0px 75px 5px rgba(45,255,196,0.0)" },
+				],{
+					duration: 1000,
+					easing: 'ease-in-out',
+					iterations: 1,
+					fill: 'forwards'
+				})
+			else
+				this.originator.div?.animate([
+					{ boxShadow: "0px 0px 75px 5px rgba(45,255,196,0.0)" },
+					{ boxShadow: "0px 0px 75px 5px rgba(45,255,196,0.9)" },
+					{ boxShadow: "0px 0px 75px 5px rgba(45,255,196,0.0)" },
+				],{
+					duration: 1000,
+					easing: 'ease-in-out',
+					iterations: 1,
+					fill: 'forwards'
+				})
+
 			this.state = "in-progress"
-			console.log(`animate-effect ${this.effect.kind} ${this.targetList[0]?.type.kind || "none"}...`)
+			// console.log(`animate-effect ${this.effect.kind} ${this.targetList[0]?.type.kind || "none"}...`)
 			let amount = this.effect.amount
 			if (this.effect.kind !== "deploySubcard") {
 				if (this.effect.selection.kind === "split among") {
@@ -275,24 +313,21 @@ export class AnimateEffectEvent extends GamePlayEvent {
 			}
 			switch (this.effect.kind) {
 
-				case "attack": // should trigger: THORN, EXIT, GRIEVE
+				case "attack":
 					for (let target of this.targetList) {
 						target.attack(this.originator, amount)
 					}
-					this.timeRemaining = 1000
 					break;
 				case "heal":
 					for (let target of this.targetList) {
 						target.health += amount
 					}
-					this.timeRemaining = 1000
 					break;
 				case "defend":
 
 					for (let target of this.targetList) {
 						target.shield += amount
 					}
-					this.timeRemaining = 1000
 					break;
 				case "surge":
 
@@ -300,27 +335,23 @@ export class AnimateEffectEvent extends GamePlayEvent {
 						target.mana += amount
 
 					}
-					this.timeRemaining = 1000
 					break;
 				case "decay":
 					for (let target of this.targetList) {
 						target.mana -= amount
 						if (target.mana <= 0) {target.fizzle()}
 					}
-					this.timeRemaining = 1000
 					break;
 				case "destroy": // can trigger: EXIT, GRIEVE
 					for (let target of this.targetList) {
 						target.fizzle()
 					}
-					this.timeRemaining = 1000
 					break;
 				case "draw":
 					for (let target of this.targetList) {
 						if (target.type.kind !== "player") continue;
 						target.hand.push(...target.deck.drawCards(amount))
 					}
-					this.timeRemaining = 1000
 					break;
 				case "discard":
 					for (let target of this.targetList) {
@@ -334,13 +365,12 @@ export class AnimateEffectEvent extends GamePlayEvent {
 					console.log(`DEPLOYING SUBCARD..? ${this.effect.card.type.kind}`)
 					this.effect.card.isSubcard = true
 					let subcard = new DeployedCard(this.effect.card , this.originator.owner)
-					this.timeRemaining = 1000
 					this.originator.owner.activeCards.push(subcard)
 
 					for (let card of [...this.originator.owner.activeCards, ...this.originator.owner.opponent.activeCards]) {
 
-					eventQueue.splice(1,0,new TriggerCardEvent( card, "greet", subcard ))
-				}
+						eventQueue.splice(1,0,new TriggerCardEvent( card, "greet", subcard ))
+					}
 
 					eventQueue.splice(1,0,new TriggerCardEvent(subcard,"entry"))
 					game.renderer.renderBoard()
