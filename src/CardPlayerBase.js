@@ -64,6 +64,9 @@ export class CardPlayerBase {
 		if (card.arcane) {
 			for (let fieldCard of this.activeCards) {
 				if (fieldCard.arcane) {
+					eventQueue.push(
+						new ReturnControlEvent()
+					)
 					return
 				}
 			}
