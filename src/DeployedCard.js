@@ -71,6 +71,17 @@ export class DeployedCard extends Card  {
 	}
 
 	fizzle(){
+
+		this.div?.animate([
+			{opacity:"1", width: "100px"},
+			{opacity:"0.25", width: "0px"},
+		],{
+			duration: 500,
+			easing: 'ease-in-out',
+			iterations: 1,
+			fill: 'forwards'
+		})
+
 		this.owner.activeCards = this.owner.activeCards.filter(item => item !== this)
 		eventQueue.splice(1,0,new TriggerCardEvent(this, "exit"))
 
