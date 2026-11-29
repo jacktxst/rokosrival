@@ -2,6 +2,10 @@ body, html {
 	background-color:black;
 	padding: 0px;
 	margin: 0px;
+
+	background:
+			linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+			url('textures/wood3.png');
 }
 
 /*
@@ -119,6 +123,7 @@ body, html {
 }
 
 .player-stats {
+	min-width: 150px;
 	font-size: 12pt;
 	border: 5px double darkgoldenrod;
 	background-color: #3b1222;
