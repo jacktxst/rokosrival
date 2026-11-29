@@ -303,6 +303,19 @@ export class AnimateEffectEvent extends GamePlayEvent {
 					fill: 'forwards'
 				})
 
+			for (let target of this.targetList) {
+				target.div?.animate([
+					{ boxShadow: "0px 0px 75px 5px rgba(255,49,196,0.0)" },
+					{ boxShadow: "0px 0px 75px 5px rgba(255,49,196,0.9)" },
+					{ boxShadow: "0px 0px 75px 5px rgba(255,49,196,0.0)" },
+				],{
+					duration: 1000,
+					easing: 'ease-in-out',
+					iterations: 1,
+					fill: 'forwards'
+				})
+			}
+
 			this.state = "in-progress"
 			// console.log(`animate-effect ${this.effect.kind} ${this.targetList[0]?.type.kind || "none"}...`)
 			let amount = this.effect.amount
