@@ -61,6 +61,17 @@ export class CardPlayerBase {
 
 		let card = this.hand[i]
 
+		if (card.arcane) {
+			for (let fieldCard of this.activeCards) {
+				if (fieldCard.arcane) {
+					eventQueue.push(
+						new ReturnControlEvent()
+					)
+					return
+				}
+			}
+		}
+
 		for (let cost of card.costs) {	
 			if (cost.kind === "payMana") {
 				if (this.mana < cost.amount) {

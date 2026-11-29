@@ -318,7 +318,7 @@ export class AnimateEffectEvent extends GamePlayEvent {
 				case "draw":
 					for (let target of this.targetList) {
 						if (target.type.kind !== "player") continue;
-						target.hand.push(...target.deck.drawCards(e.effect.amount))
+						target.hand.push(...target.deck.drawCards(amount))
 					}
 					this.timeRemaining = 1000
 					break;
