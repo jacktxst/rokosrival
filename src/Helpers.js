@@ -83,6 +83,8 @@ export function getSelectionCandidates(selection, originator) {
     case "opposing":
       alignedCards = [...originator.owner.opponent.activeCards, originator.owner.opponent]
       break;
+    case "sacrifice":
+      alignedCards = [...originator.owner.activeCards, ...originator.hand]
     default:
       console.log(`unknown selection.targets.alignment: ${selection.targets.alignment}`)
       break;
