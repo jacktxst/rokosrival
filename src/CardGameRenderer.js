@@ -110,7 +110,7 @@ export class CardGameRenderer {
 		showCardsInDiv(
 			p1.hand,
 			document.getElementById("p1-hand"),
-			(this.cardGame.currentPlayer === p1)&&(p1.playerKind==="Human")?"card":"opponent-card"
+			((this.cardGame.currentPlayer === p1)&&(p1.playerKind==="Human"))||(!game.isLocal)?"card":"opponent-card"
 		);
 
 		// setupCheats()
