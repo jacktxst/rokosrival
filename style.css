@@ -1,5 +1,5 @@
 body, html {
-	background-image: url("./textures/wood2.png");
+	background-color:black;
 	padding: 0px;
 	margin: 0px;
 }
@@ -49,6 +49,34 @@ body, html {
     0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
+#selection-prompt {
+	position: absolute;
+	top:50%;
+	color: white;
+}
+
+#end-turn-button {
+	position: absolute;
+	top:50%;
+	right: 0px;
+	color: white;
+}
+
+.main-menu-button {
+	color: red;
+	text-shadow: darkred 10px 0 2px ;
+
+	margin-top:5px;
+	margin-bottom:5px;
+}
+
+.main-menu-button:hover {
+	color: white;
+	text-shadow: white 10px 0 5px ;
+
+	background-color: #8b8571;
+}
+
 .shadow-bg {
 	color: lightgray;
 	background-color: #000000aa;
@@ -66,12 +94,12 @@ body, html {
 	margin: 5px;
 	overflow-y: auto;
 
-	background-image: url("./textures/paper.jpg");
-	background-repeat: repeat;
-	background-size: 300px;
+	border: 5px double darkgoldenrod;
+	background-color: #3b1222;
+
 
 	color: black;
-	font-family: fantasy, serif;
+	font-family: Georgia, serif;
 	font-size: 13px;
 	line-height: 1.25;
 
@@ -90,33 +118,37 @@ body, html {
   background: #aba591; /* Most browsers */
 }
 
+.player-stats {
+	font-size: 12pt;
+	border: 5px double darkgoldenrod;
+	background-color: #3b1222;
+	border-radius: 15px;
+}
+
 .opponent-card {
 	width: 50px;
 	height: 90px;
 
 	margin: 5px;
 
-	background-image: url("./textures/paper.jpg");
-	background-repeat: repeat;
-	background-size: 300px;
+	border: 5px double darkgoldenrod;
+	background-color: #3b1222;
 	border-radius: 15px;
 
 	box-sizing: content-box;
 
+	content-visibility: hidden;
 
-	color: black;
 	display: flex;
 	flex-direction: column;
 	flex-shrink: 0;
 	padding: 0px;
+	font-family: Georgia, serif;
 
 	overflow-y: clip;
 	-ms-overflow-style: none;  /* IE and Edge */
 	scrollbar-width: thin;  /* Firefox */
 	scrollbar-color: #aba591 #8b8571; /* Firefox */
-
-	color: rgba(0,0,0,0);
-
 
 }
 
@@ -139,12 +171,9 @@ body, html {
 	margin: 5px;
 	overflow-y: auto;
 
-	background-image: url("./textures/paper.jpg");
-	background-repeat: repeat;
-	background-size: 300px;
+	content-visibility: visible;
 
 	color: black;
-	font-family: fantasy, serif;
 	font-size: 13px;
 	line-height: 1.25;
 
@@ -155,11 +184,15 @@ body, html {
 
 
 .rr-card-title {
-	margin: 4px 4px 4px;
+	border: 2px outset lightgray;
+	background-color: lightgray;
+	font-size: 8pt;
+	margin-bottom: 4px;
 }
 
 .rr-card-cost {
-	font-weight: bold;
+	background-color: lightgray;
+	font-size: 6pt;
 	margin-bottom: 4px;
 }
 
@@ -182,11 +215,16 @@ body, html {
 
 }
 
-
+.card-effect {
+	background-color: lightgray;
+	margin-bottom: 4px;
+	font-size: 8pt;
+}
 
 .trigger {
 	background-color: black;
-	opacity: 50%;
+	opacity: 100%;
+	font-size: 8pt;
 	color: white;
 	margin-bottom: 2px;
 }
@@ -248,10 +286,22 @@ body, html {
 	max-width: 500px;
 	display: flex;
 	height: 100vh;
+	background-color: black;
 	flex-direction: column;
 	justify-content: center;
 	align-items: stretch
 
+}
+
+#main-menu-title {
+	color: white;
+	text-shadow: white 120px 20px 5px ;
+	font-size: 48pt;
+}
+
+#main-menu-version {
+	color: gray;
+	font-size: 8pt;
 }
  
 /*
@@ -282,18 +332,15 @@ body, html {
 
 #frontline {
 	min-height: 15px;
-	background-color: black;
+	border: 5px double darkgoldenrod;
+	background-color: #3b1222;
 }
 
 #opponent-hud {
-	text-align: right;
-	font-size: 24px;
 	padding: 5px;
 }
 
 #player-hud {
-	text-align: left;
-	font-size: 24px;
 	padding: 5px;
 }
 

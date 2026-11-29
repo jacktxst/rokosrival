@@ -128,7 +128,7 @@ export class Card {
 		function createEffectDiv(effectDiv, effect, trigger, effectsDiv) {
 
 				effectDiv.replaceChildren()
-
+				effectDiv.className = "card-effect"
 				effectDiv.style.marginTop = "5px"
 				effectDiv.style.marginLeft = "4px"
 

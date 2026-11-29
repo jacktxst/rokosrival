@@ -5,21 +5,25 @@ import LocalGameLobby from "./LocalGameLobby.js";
 export default {
 	makeActive() {
 
+		document.body.style.backgroundColor = '#000000'
+
 		document.body.replaceChildren()
 
 		document.body.innerHTML = `
 
 		<div id="main-menu">
 
-			<div id="new-game-button" class="stone-button">
+			<div id="main-menu-title">Roko's Rival</div>
+			<div id="main-menu-version">pre-alpha build</div>
+			<div id="new-game-button" class="main-menu-button">
 				New Game
 			</div>
 			
-			<div id="local-game-button" class="stone-button">
+			<div id="local-game-button" class="main-menu-button">
 				Local Game
 			</div>
 
-			<div id="continue-button" class="stone-button">
+			<div id="continue-button" class="main-menu-button">
 				Continue
 			</div>
 

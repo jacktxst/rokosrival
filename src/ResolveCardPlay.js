@@ -71,7 +71,7 @@ export class DeployCardEvent extends GamePlayEvent{
 			let handDiv = document.getElementById(this.player === this.player.cardGame.player1?"p1-hand":"p2-hand")
 
 			let shadowDiv = document.createElement("div")
-			//shadowDiv.style.height = "150px"
+			shadowDiv.style.height = this.player.playerKind==="Human"?"150px":"90px"
 
 			let shadowDiv2 = document.createElement("div")
 			shadowDiv2.style.height = "150px"
