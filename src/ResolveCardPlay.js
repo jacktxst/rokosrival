@@ -192,6 +192,9 @@ export class GatherTargetsEvent extends GamePlayEvent {
 	}
 	process(deltaTime){
 		if (this.state === "in-progress") return;
+
+
+
 		this.state = "in-progress"
 		console.log(`${this.originator.owner.name} gather targets for ${this.effect.kind}`)
 		if (!this.effect.selection) {
@@ -199,13 +202,31 @@ export class GatherTargetsEvent extends GamePlayEvent {
 			eventQueue.splice(0,1)
 
 		} else {
-			switch( this.effect.selection.kind ) {
 
+			switch (this.effect.selection.kind) {
 				case "specified":
+				case "split among":
+					this.originator.div?.animate([
+						{ boxShadow: "0px 0px 75px 5px rgba(45,255,196,0.)" },
+						{ boxShadow: "0px 0px 75px 5px rgba(45,255,196,0.9)" },
+					],{
+						duration: 100,
+						easing: 'ease-in-out',
+						iterations: 1,
+						fill: 'forwards'
+					})
+					break;
+				default:
+					break;
+			}
+
+			switch( this.effect.selection.kind ) {
+				case "specified":
+				case "split among":
 				{
 					const candidates = getSelectionCandidates(this.effect.selection, this.originator)
 
-					this.originator.owner.selectFromCandidates(1, candidates, (targets)=>{
+					this.originator.owner.selectFromCandidates(this.effect.selection.kind==="split among"?99 : 1, candidates, (targets)=>{
 						eventQueue.splice(0,1)
 						eventQueue[0].targetList = targets
 					})
@@ -225,16 +246,7 @@ export class GatherTargetsEvent extends GamePlayEvent {
 					eventQueue[0].targetList = candidates
 				}
 					break;
-				case "split among":
-				{
-					const candidates = getSelectionCandidates(this.effect.selection, this.originator)
 
-					this.originator.owner.selectFromCandidates(99, candidates, (targets)=>{
-						eventQueue.splice(0,1)
-						eventQueue[0].targetList = targets
-					})
-				}
-					break;
 				case "self":
 				{
 					eventQueue.splice(0,1)
@@ -265,6 +277,17 @@ export class AnimateEffectEvent extends GamePlayEvent {
 	process(deltaTime){
 
 		if (this.state === "hasnt-started") {
+
+			this.originator.div?.animate([
+				{ boxShadow: "0px 0px 157px 45px rgba(45,255,196,0.)" },
+				{ boxShadow: "0px 0px 157px 45px rgba(45,255,196,0.9)" },
+			],{
+				duration: 500,
+				easing: 'ease-in-out',
+				iterations: 1,
+				fill: 'forwards'
+			})
+
 			this.state = "in-progress"
 			console.log(`animate-effect ${this.effect.kind} ${this.targetList[0]?.type.kind || "none"}...`)
 			let amount = this.effect.amount
