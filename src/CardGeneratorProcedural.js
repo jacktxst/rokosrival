@@ -150,6 +150,8 @@ export class CardGenerator {
   generateTrigger(kind, depth = 0) {
     assert(Object.values(Defs.TRIGGER).includes(kind), `Tried to generate trigger of unknown kind: "${kind}"`);
 
+    // null array for everything but greet
+    let targets = null;
     // local copy:
     let possibleEffectKinds = [...this.legalEffects];
     assert(possibleEffectKinds.length > 0, "No possible effect kinds available for trigger generation");
@@ -158,14 +160,30 @@ export class CardGenerator {
     if(depth >= this.maxNestedDepth) {
       possibleEffectKinds = possibleEffectKinds.filter(effectKind => effectKind !== Defs.EFFECT.DEPLOY_SUBCARD);
     }
-
+    if (kind === Defs.TRIGGER.GREET) {
+      targets = this.generateTargets(kind)
+      for (let type of targets.types) {
+        this.legalTypes = this.legalTypes.filter(item => item !== type)
+      }
+      if (this.legalTypes.length < 1) {
+        possibleEffectKinds = possibleEffectKinds.filter(effectKind => effectKind !== Defs.EFFECT.DEPLOY_SUBCARD)
+      }
+      
+    }
     const effectArray = pick(possibleEffectKinds, this.maxEffectsPerTrigger, this.rngFunction).map(effectKind => this.generateEffect(effectKind, depth));
+
+    if (this.legalTypes.length < 3) {
+      this.legalTypes = [Defs.TYPE.CONSTRUCT, Defs.TYPE.SPELL, Defs.TYPE.SUMMON]
+    }
     
     if(kind === Defs.TRIGGER.GREET || kind === Defs.TRIGGER.GRIEVE || kind === Defs.TRIGGER.THORN) {
+      if (!targets) {
+        targets = this.generateTargets(kind)
+      }
       return new Defs.Trigger({
         kind, 
         effects: effectArray, 
-        targets: this.generateTargets(kind)});
+        targets: targets });
     }
     return new Defs.Trigger({kind, effects: effectArray});
   }
