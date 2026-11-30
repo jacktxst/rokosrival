@@ -9,6 +9,7 @@
 export class CardDeck {
 
 	constructor(cards){
+		this.rng = gameState.rng.shuffling
 		this.rrType = "CardDeck"
 		this.original = Array.from(cards||[])
 		this.cards = Array.from(cards||[])
@@ -34,10 +35,10 @@ export class CardDeck {
 		this.cards = [...cards, ...this.cards]
 	}
 
-	/** shuffle the cards */
+	/** shuffle the cards using provided GameRNG instance */
 	shuffleCards() {
 		for (let i = this.cards.length - 1; i > 0; i--) {
-		    const j = Math.floor(Math.random() * (i + 1));
+		    const j = this.rng.randInt(0, i);
 		    [this.cards[i], this.cards[j]] = [this.cards[j], this.cards[i]];
 		}
 	}

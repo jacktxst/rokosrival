@@ -1,11 +1,11 @@
 import {CardPlayerBase} from './CardPlayerBase.js'
-import { pick } from './Helpers.js'
+import { gameState } from './GameState.js'
 
 export class CardPlayerBot extends CardPlayerBase {
 
 	doTurn() {
 		
-		let cardPlay = pick(this.hand, this.hand.length)
+		let cardPlay = gameState.rng.ai.pick(this.hand, this.hand.length)
 		
 		for (let card of cardPlay)  {
 			let i = this.hand.findIndex(item => item === card)
@@ -18,7 +18,7 @@ export class CardPlayerBot extends CardPlayerBase {
 	}
 
 	selectFromCandidates( maxTargets, candidates, resultsCallback ) {
-		let selection = pick(candidates, maxTargets > candidates.length ? candidates.length : maxTargets)
+		let selection = gameState.rng.ai.pick(candidates, maxTargets > candidates.length ? candidates.length : maxTargets)
 
 		/* commented this out bc renderBoard makes it so these effects dissapear instantly. this code basically has no effect rn.
 

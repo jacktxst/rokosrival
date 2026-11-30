@@ -6,6 +6,7 @@
 import { DeployedCard } from './DeployedCard.js'
 import { TriggerCardEvent, ReturnControlEvent, eventQueue } from './ResolveCardPlay.js'
 import { CardDeck } from './CardDeck.js'
+import { gameState } from './GameState.js'
 
 export class CardPlayerBase {
 

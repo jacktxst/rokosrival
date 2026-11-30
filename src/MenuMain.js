@@ -44,12 +44,13 @@ export function goToMainMenu() {
 			return
 		}
 
-		// If seed provided, store it in gameState; otherwise use default
+		// start new game, initialize it with provided seed (if any)
 		if (seedInput) {
-			gameState.masterSeed = seedInput
+			gameState = new GameState({ masterSeed: seedInput })
+		} else {
+			gameState = new GameState()
 		}
 
-		/* game state for a new game is already initialized in GameState.js */
 		goToLobby()
 
 	})

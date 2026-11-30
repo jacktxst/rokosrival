@@ -1,28 +1,26 @@
 // CardGeneratorProcedural.js
 import { Card } from "./Card.js";
 import * as Defs from "./CardDefinitions.js";
-import {assert, randomInt, pick, insist} from "./Helpers.js"
+import {assert, insist} from "./Helpers.js"
 
 export class CardGenerator {
+  // possible input parameters
   constructor({
-    // random number generator function, should return a number between 0 and 1.
-    // for reproducible randomness, pass a custom RNG function.
-    rngFunction = Math.random, // TODO: allow seeding for reproducible randomness
-    seed = 0, // seed for reproducible randomness, currently not used
-    idPrefix = "default", // allows you to determine which generator created the card. useful for debugging
-    maxNestedDepth = 2, // maximum depth of nested subcards
-    typeValueRange = [1, 7], // initial value range for card types. used to determine the initial value of a card type when generating a new card
-    effectAmountRange = [1, 6], // amount range for effects. used to determine the amount of an effect when generating a new effect
-    maxTargetedTypes = 3, // maximum number of different card types that can be generated for a target
-    maxEffectsPerTrigger = 1, // maximum number of effects per trigger
-    legalTypes = [Defs.TYPE.CONSTRUCT, Defs.TYPE.SPELL, Defs.TYPE.SUMMON], // by default, avoid generating Players lol
+    rng,
+    idPrefix = "",
+    maxNestedDepth = 2,
+    typeValueRange = [1, 7],
+    effectAmountRange = [1, 6],
+    maxTargetedTypes = 3,
+    maxEffectsPerTrigger = 1,
+    legalTypes = [Defs.TYPE.CONSTRUCT, Defs.TYPE.SPELL, Defs.TYPE.SUMMON],
     legalTriggers = Object.values(Defs.TRIGGER),
-    legalEffects = Object.values(Defs.EFFECT),
-  } = {}) {
+    legalEffects = Object.values(Defs.EFFECT)
+    } = {}) {
 
-    // options initialization
-    this.rngFunction = rngFunction; // function returning a number between 0 and 1
-    this.seed = seed; // currently not used
+    // assign parameters to instance variables
+    assert(rng, "RNG instance must be provided");
+    this.rng = rng;
     this.idPrefix = idPrefix;
     this.maxNestedDepth = maxNestedDepth;
     this.typeValueRange = typeValueRange;
@@ -32,18 +30,13 @@ export class CardGenerator {
     this.legalTypes = legalTypes;
     this.legalTriggers = legalTriggers;
     this.legalEffects = legalEffects;
-
-    assert(this.legalTypes && this.legalTypes.length > 0, "At least one legal type must be defined");
-
-    // initialize sequence for unique IDs
-    this.sequence = 0; 
   }
 
   // generates a unique ID for each card, optionally with a suffix
-  // the ID is composed of the idPrefix, a zero-padded sequence number, and the optional suffix
+  // the ID is composed of the idPrefix, the seed of the rng instance, the state of the rng instance, and the optional suffix
   nextId(suffix = "") {
-    this.sequence += 1;
-    return `${this.idPrefix}-${String(this.sequence).padStart(4, "0")}${suffix}`;
+    // example: card-Q4WXT9082FTR-67890-sub
+    return `${this.idPrefix}-${this.rng.seed}-${this.rng.state}-${suffix}`;
   }
 
   generateCard(depth = 0) {
@@ -59,11 +52,11 @@ export class CardGenerator {
       assert(Object.values(Defs.TYPE).includes(typeKind), `Legal type kind was invalid: "${typeKind}"`);
     });
 
-    let typeInitialValue = randomInt(this.rngFunction, this.typeValueRange[0], this.typeValueRange[1]);
+    let typeInitialValue = this.rng.randInt(this.typeValueRange[0], this.typeValueRange[1]);
 
     // pick a type kind from the legal types
     // since pick returns an array, we take the first element as the chosen type kind
-    let typeKind = pick(this.legalTypes, 1, this.rngFunction);
+    let typeKind = this.rng.pick(this.legalTypes, 1); 
     assert(typeKind.length === 1, `Expected exactly one type kind to be picked, got: "${typeKind}"`);
     typeKind = typeKind[0];
     assert(Object.values(Defs.TYPE).includes(typeKind), `Chosen type kind was invalid: "${typeKind}"`);
@@ -74,11 +67,11 @@ export class CardGenerator {
     });
 
     const costs = depth > 0 ? [] : this.generateCosts(typeInitialValue);
-    const arcane = depth > 0 ? false : this.rngFunction() < 0.25;
+    const arcane = depth > 0 ? false : this.rng.random() < 0.25;
 
 
     // construct a list of which trigger types this card will have from among the legal triggers.
-    let triggerTypes = pick(this.legalTriggers, this.maxEffectsPerTrigger - depth, this.rngFunction);
+    let triggerTypes = this.rng.pick(this.legalTriggers, this.maxEffectsPerTrigger - depth);
 
     // double check that each chosen trigger type is a valid kind
     triggerTypes.forEach(triggerKind => {
@@ -89,8 +82,10 @@ export class CardGenerator {
     let triggers = [];
     triggerTypes.forEach(triggerKind => triggers.push(this.generateTrigger(triggerKind, depth)));
 
+    // generate a unique ID for this card based on the rng seed and state, with a "sub" suffix for subcards
+    const id = this.nextId(depth < 1 ? `sub` : "");
     return new Card({
-      id: this.nextId(),
+      id,
       type,
       costs,
       arcane,
@@ -100,13 +95,13 @@ export class CardGenerator {
 
   generateCosts(initialValue) {
     let costs = [];
-    if (this.rngFunction() < 0.8) {
+    if (this.rng.random() < 0.8) {
       costs.push(Defs.Cost.payMana(Math.max(1, Math.ceil(initialValue / 2))));
     } else {
-      costs.push(Defs.Cost.payLife(randomInt(this.rngFunction, 1, 3)));
+      costs.push(Defs.Cost.payLife(this.rng.randInt(1, 3)));
     }
-    if (this.rngFunction() < 0.18) {
-      costs.push(Defs.Cost.paySacrifice(randomInt(this.rngFunction, 1, 2), )); // fizzle friendly non player cards
+    if (this.rng.random() < 0.18) {
+      costs.push(Defs.Cost.paySacrifice(this.rng.randInt(1, 2), )); // fizzle friendly non player cards
     }
     return costs;
   }
@@ -117,8 +112,8 @@ export class CardGenerator {
     assert(Object.values(Defs.EFFECT).includes(effectKind) || Object.values(Defs.TRIGGER).includes(effectKind), `Tried to generate targets for unknown effect/trigger kind: "${effectKind}"`);
     
     // Pick expects an array, but TARGET_RULES is a set
-    const types = pick(Array.from(Defs.TARGET_RULES[effectKind]), this.maxTargetedTypes, this.rngFunction);
-    const alignment = pick([Defs.ALIGNMENT.ANY, Defs.ALIGNMENT.FRIENDLY, Defs.ALIGNMENT.OPPOSING], 1, this.rngFunction)[0];
+    const types = this.rng.pick(Array.from(Defs.TARGET_RULES[effectKind]), this.maxTargetedTypes);
+    const alignment = this.rng.pick([Defs.ALIGNMENT.ANY, Defs.ALIGNMENT.FRIENDLY, Defs.ALIGNMENT.OPPOSING], 1)[0];
     return new Defs.Targets({ types, alignment });
   }
 
@@ -139,7 +134,7 @@ export class CardGenerator {
         subcard
       );
     }
-    const value = randomInt(this.rngFunction, this.effectAmountRange[0], this.effectAmountRange[1]);
+    const value = this.rng.randInt(this.effectAmountRange[0], this.effectAmountRange[1]);
     const selection = this.generateSelection(kind, Defs.SELECTION.DIRECT);
     return new Defs.Effect(kind, value, selection);
   }
@@ -160,7 +155,10 @@ export class CardGenerator {
       possibleEffectKinds = possibleEffectKinds.filter(effectKind => effectKind !== Defs.EFFECT.DEPLOY_SUBCARD);
     }
 
-    const effectArray = pick(possibleEffectKinds, this.maxEffectsPerTrigger, this.rngFunction).map(effectKind => this.generateEffect(effectKind, depth));
+    // generate an array of effects for this trigger, 
+    // picking from the possible effect kinds and respecting the max effects per trigger,
+    // and generating instances of those effects.
+    const effectArray = this.rng.pick(possibleEffectKinds, this.maxEffectsPerTrigger).map(effectKind => this.generateEffect(effectKind, depth));
     
     if(kind === Defs.TRIGGER.GREET || kind === Defs.TRIGGER.GRIEVE || kind === Defs.TRIGGER.THORN) {
       return new Defs.Trigger({

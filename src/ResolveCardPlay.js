@@ -1,10 +1,6 @@
-import { Card } from "./Card.js";
 import { DeployedCard } from './DeployedCard.js'
-
 import "./CardDefinitions.js";
-import { CardGame } from "./CardGame.js";
 import { gameState } from './GameState.js'
-import { assert, randomInt } from "./Helpers.js"
 
 /*
 
@@ -181,7 +177,7 @@ function resolveLoop(timestamp) {
 								{
 									const candidates = getSelectionCandidates(e.effect.selection, e.originator)
 									eventQueue.splice(0,1)
-									eventQueue[0].targetList = [ candidates[ randomInt( Math.random, 0, candidates.length - 1 ) ] ]
+									eventQueue[0].targetList = [ candidates[gameState.rng.selection.randInt(0, candidates.length - 1)] ]
 								}		
 								break;
 							case "each":
