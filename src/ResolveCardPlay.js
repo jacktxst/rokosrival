@@ -48,7 +48,7 @@ export class DeployCardEvent extends GamePlayEvent{
 
 			/* remove from players hand */
 			this.player.hand.splice(this.num, 1)
-			this.player.hand = [...this.player.deck.drawCards(1), ...this.player.hand ]
+			if (this.player.hand.length < 5) this.player.hand = [...this.player.deck.drawCards(1), ...this.player.hand ]
 
 			/* trigger this card's entry effect */
 
@@ -369,7 +369,7 @@ export class AnimateEffectEvent extends GamePlayEvent {
 				case "discard":
 					for (let target of this.targetList) {
 						if (target.type.kind !== "player") continue;
-						for (let i = Math.min(target.hand.length, this.effect.amount); i>0; i--) {
+						for (let i = Math.min(target.hand.length-1, this.effect.amount); i>0; i--) {
 							target.discard.placeCards([target.hand.pop()])
 						}
 					}
