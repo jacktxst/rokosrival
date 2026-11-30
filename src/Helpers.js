@@ -21,6 +21,10 @@ export function randomInt(rng, min, max) {
   return Math.floor(rng() * (max - min + 1)) + min;
 }
 
+export function randomIntBasic(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
 // picks a random subset of elements from an array
 // always returns an array of picked elements
 export function pick(array, maxMultiPick = 1, rng = Math.random) {

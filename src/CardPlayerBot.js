@@ -1,5 +1,5 @@
 import {CardPlayerBase} from './CardPlayerBase.js'
-import { pick } from './Helpers.js'
+import {pick, randomIntBasic} from './Helpers.js'
 
 export class CardPlayerBot extends CardPlayerBase {
 
@@ -19,13 +19,13 @@ export class CardPlayerBot extends CardPlayerBase {
 			this.hasPlayed = true
 			this.playCounter = 1
 			this.playCounter--;
-			this.deployCardFromHand( 0 )
+			this.deployCardFromHand(randomIntBasic(0,this.hand.length-1))
 		} else if (this.playCounter === 0) {
 			this.hasPlayed = false
 			this.cardGame.yieldTurn()
 		} else {
 			this.playCounter--;
-			this.deployCardFromHand( 0 )
+			this.deployCardFromHand(randomIntBasic(0,this.hand.length-1))
 		}
 
 	}
