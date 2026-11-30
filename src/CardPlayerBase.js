@@ -4,10 +4,10 @@
 
 */
 import { DeployedCard } from './DeployedCard.js'
-import {TriggerCardEvent, ReturnControlEvent, eventQueue, DeployCardEvent, clearEvents} from './ResolveCardPlay.js'
+import {TriggerCardEvent, ReturnControlEvent, eventQueue, DeployCardEvent, clearEvents, AnimateEffectEvent, GatherTargetsEvent} from './ResolveCardPlay.js'
 import { CardDeck } from './CardDeck.js'
 import {endGame} from "./views/GameOver.js";
-import { Selection, Targets } from './CardDefinitions.js';
+import { Effect, Selection, Targets } from './CardDefinitions.js';
 
 export class CardPlayerBase {
 
@@ -92,15 +92,12 @@ export class CardPlayerBase {
 				if (this.hand.length + this.activeCards.length < cost.amount) {
 					return
 				} else {
-					const candidates = getSelectionCandidates(
-						new Selection("sacrifice",
-							new Targets("any", "sacrifice")
-						 ), this.originator)
+					let newEvents = [
+						new GatherTargetsEvent(card, new Effect('destroy', cost.amount, ))
+					]
+					eventQueue.splice(0,0, new AnimateEffectEvent(card, new Effect('destroy', cost.amount)))
 					
-					this.originator.owner.selectFromCandidates(cost.amount, candidates, (targets)=>{
-						eventQueue.splice(0,1)
-						eventQueue[0].targetList = targets
-					})
+
 				}
 			}
 		}
