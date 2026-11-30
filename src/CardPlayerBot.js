@@ -10,6 +10,11 @@ export class CardPlayerBot extends CardPlayerBase {
 
 	doTurn() {
 
+		if (this.hand.length < 1) {
+			this.hasPlayed = false
+			this.cardGame.yieldTurn()
+		}
+
 		if (!this.hasPlayed) {
 			this.hasPlayed = true
 			this.playCounter = 1
