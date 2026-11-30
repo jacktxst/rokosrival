@@ -23,6 +23,7 @@ export const ALIGNMENT = Object.freeze({
   ANY: "any",
   FRIENDLY: "friendly",
   OPPOSING: "opposing",
+  SACRIFICE: "sacrifice", // exclusively for sacrifice cost functionality, included hand and active cards
 });
 
 export const SELECTION = Object.freeze({

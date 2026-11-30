@@ -4,9 +4,10 @@
 
 */
 import { DeployedCard } from './DeployedCard.js'
-import {TriggerCardEvent, ReturnControlEvent, eventQueue, DeployCardEvent, clearEvents} from './ResolveCardPlay.js'
+import {TriggerCardEvent, ReturnControlEvent, eventQueue, DeployCardEvent, clearEvents, AnimateEffectEvent, GatherTargetsEvent} from './ResolveCardPlay.js'
 import { CardDeck } from './CardDeck.js'
 import {endGame} from "./views/GameOver.js";
+import { Effect, Selection, Targets } from './CardDefinitions.js';
 
 export class CardPlayerBase {
 
@@ -87,13 +88,16 @@ export class CardPlayerBase {
 					this.health -= cost.amount
 				}
 			}
-			if (cost.kind === "fizzleFriendlyNonPlayers") {
-				// for now this cost will empty the hand
-				if ((this.hand.length - 1 - i) < cost.amount) {
+			if (cost.kind === "paySacrifice") { // select sacrifice from between hand and friendly active cards
+				if (this.hand.length + this.activeCards.length < cost.amount) {
 					return
 				} else {
-					this.hand.splice(i+1,cost.amount)
-					this.hand = [...this.hand, ...this.deck.drawCards(cost.amount)]
+					let newEvents = [
+						new GatherTargetsEvent(card, new Effect('destroy', cost.amount, ))
+					]
+					eventQueue.splice(0,0, new AnimateEffectEvent(card, new Effect('destroy', cost.amount)))
+					
+
 				}
 			}
 		}
