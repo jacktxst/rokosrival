@@ -48,7 +48,7 @@ export class DeployCardEvent extends GamePlayEvent{
 
 			/* remove from players hand */
 			this.player.hand.splice(this.num, 1)
-			this.player.hand = [...this.player.deck.drawCards(1), ...this.player.hand ]
+			if (this.player.hand.length < 5) this.player.hand = [...this.player.deck.drawCards(1), ...this.player.hand ]
 
 			/* trigger this card's entry effect */
 
