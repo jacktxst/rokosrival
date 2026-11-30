@@ -99,6 +99,9 @@ export class CardGameRenderer {
 			
 		`;
 
+		p1.div = document.getElementById("p1-stats");
+		p2.div = document.getElementById("p2-stats");
+
 		showCardsInDiv(
 			p2.hand,
 			document.getElementById("p2-hand"),
