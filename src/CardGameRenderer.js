@@ -58,7 +58,7 @@ export class CardGameRenderer {
 						<div>H P</div>
 						<div style="background-color:red; width: ${p2.health}%; height: 5px;"></div>
 						<div>M A N A</div>
-						<div style="background-color:purple; width: ${p2.mana}%; height: 5px;"></div>
+						<div style="background-color:purple; width: ${p2.mana*10}%; height: 5px;"></div>
 						<div>S H I E L D</div>
 						<div style="background-color:orange; width: ${p2.shield}%; height: 5px;"></div>
 					</div>
@@ -84,7 +84,7 @@ export class CardGameRenderer {
 						<div>H P</div>
 						<div style="background-color:red; width: ${p1.health}%; height: 5px;"></div>
 						<div>M A N A</div>
-						<div style="background-color:purple; width: ${p1.mana}%; height: 5px;"></div>
+						<div style="background-color:purple; width: ${p1.mana*10}%; height: 5px;"></div>
 						<div>S H I E L D</div>
 						<div style="background-color:orange; width: ${p1.shield}%; height: 5px;"></div>
 
