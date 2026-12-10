@@ -26,7 +26,7 @@ export class CardPlayerBase {
 	beginGame() {
 
 		this.health = 100
-		this.baseMana = 100
+		this.baseMana = 10
 		this.shield = 0
 		this.mana = this.baseMana
 		this.deck.unshuffleCards()
