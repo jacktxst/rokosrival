@@ -140,6 +140,10 @@ export class CardGenerator {
     }
     const value = randomInt(this.rngFunction, this.effectAmountRange[0], this.effectAmountRange[1]);
     const selection = this.generateSelection(kind, Defs.SELECTION.DIRECT);
+    /* destroy player guard */
+    if (kind === Defs.EFFECT.DESTROY) {
+      selection.targets.types = selection.targets.types.filter(x=>x!=="player")
+    }
     return new Defs.Effect(kind, value, selection);
   }
 

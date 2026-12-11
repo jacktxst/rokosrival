@@ -86,20 +86,26 @@ body, html {
 	background-color: #000000aa;
 }
 
+/*
+
+	CARDS
+
+ */
+
 .card {
 
 	display: flex;
 	flex-direction: column;
 	flex-shrink: 0;
-	padding: 0px;
+	padding: 5px;
 	width: 100px;
 	border-radius: 15px;
 	height: 150px;
 	margin: 5px;
 	overflow-y: auto;
 
-	border: 5px double darkgoldenrod;
-	background-color: #3b1222;
+	background-image: linear-gradient(#7b1450, #3b1222 );
+
 
 
 	color: black;
@@ -121,7 +127,38 @@ body, html {
 .card::-webkit-scrollbar-thumb {
   background: #aba591; /* Most browsers */
 }
+.rr-card-title {
+	border: 2px solid black;
+	background-color: lightgray;
+	font-size: 8pt;
+	margin-bottom: 4px;
+	margin-top: 0;
+}
 
+.rr-card-cost {
+	background-color: lightgray;
+
+	font-size: 6pt;
+	border-radius: 2px;
+	margin-bottom: 4px;
+}
+
+.rr-card-triggers {
+	margin: 0;
+}
+.card-effect {
+	background-color: lightgray;
+	margin-bottom: 4px;
+	font-size: 8pt;
+}
+
+.trigger {
+	background-color: black;
+	opacity: 100%;
+	font-size: 8pt;
+	color: white;
+	margin-bottom: 2px;
+}
 .player-stats {
 	min-width: 150px;
 	font-size: 12pt;
@@ -188,22 +225,7 @@ body, html {
 }
 
 
-.rr-card-title {
-	border: 2px outset lightgray;
-	background-color: lightgray;
-	font-size: 8pt;
-	margin-bottom: 4px;
-}
 
-.rr-card-cost {
-	background-color: lightgray;
-	font-size: 6pt;
-	margin-bottom: 4px;
-}
-
-.rr-card-triggers {
-	margin: 0;
-}
 
 .card ul {
 	padding-left: 10px;
@@ -220,19 +242,7 @@ body, html {
 
 }
 
-.card-effect {
-	background-color: lightgray;
-	margin-bottom: 4px;
-	font-size: 8pt;
-}
 
-.trigger {
-	background-color: black;
-	opacity: 100%;
-	font-size: 8pt;
-	color: white;
-	margin-bottom: 2px;
-}
 
 .trigger-thorn {
 	background-color: darkorange;

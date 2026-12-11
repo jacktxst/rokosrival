@@ -5,6 +5,13 @@ import LocalGameLobby from "./LocalGameLobby.js";
 export default {
 	makeActive() {
 
+		if (1){
+			game.init()
+			Lobby.makeActive()
+			return;
+		}
+
+
 		document.body.style.backgroundColor = '#000000'
 
 		document.body.replaceChildren()
